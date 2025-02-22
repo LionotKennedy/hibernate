@@ -52,9 +52,9 @@
                   <Component id="AjouterVisite" min="-2" pref="103" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="17" max="-2" attributes="0"/>
               </Group>
-              <Group type="102" attributes="0">
+              <Group type="102" alignment="1" attributes="0">
                   <EmptySpace max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="103" groupAlignment="1" attributes="0">
                       <Component id="MedCombo" alignment="0" max="32767" attributes="0"/>
                       <Component id="PatCombo" alignment="0" max="32767" attributes="0"/>
                       <Component id="DateVisite" alignment="0" max="32767" attributes="0"/>
@@ -70,9 +70,9 @@
                   <Component id="MedCombo" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="45" max="-2" attributes="0"/>
                   <Component id="PatCombo" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="41" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="51" max="-2" attributes="0"/>
                   <Component id="DateVisite" min="-2" pref="40" max="-2" attributes="0"/>
-                  <EmptySpace pref="151" max="32767" attributes="0"/>
+                  <EmptySpace pref="141" max="32767" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="CancelVisi" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="AjouterVisite" alignment="3" min="-2" max="-2" attributes="0"/>
