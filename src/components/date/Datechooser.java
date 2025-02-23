@@ -13,13 +13,13 @@ import java.util.List;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 
-public final class Datechooser extends javax.swing.JPanel {
+public final class DateChooser extends javax.swing.JPanel {
 
     public JTextField getTextRefernce() {
         return textRefernce;
     }
 
-    public void addEventDateChooser(EventDateChooser event) {
+        public void addEventDateChooser(EventDateChooser event) {
         events.add(event);
     }
 
@@ -34,7 +34,7 @@ public final class Datechooser extends javax.swing.JPanel {
     private SelectedDate selectedDate = new SelectedDate();
     private List<EventDateChooser> events;
 
-    public Datechooser() {
+    public DateChooser() {
         initComponents();
         execute();
     }
@@ -232,6 +232,11 @@ public final class Datechooser extends javax.swing.JPanel {
 
         cmdForward.setBackground(new java.awt.Color(51, 102, 0));
         cmdForward.setIcon(new javax.swing.ImageIcon(getClass().getResource("/components/date/forward.png"))); // NOI18N
+        cmdForward.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmdForwardActionPerformed(evt);
+            }
+        });
 
         MY.setLayout(new java.awt.FlowLayout());
 
@@ -239,6 +244,11 @@ public final class Datechooser extends javax.swing.JPanel {
         cmdMonth.setForeground(new java.awt.Color(255, 255, 255));
         cmdMonth.setText("Janvier");
         cmdMonth.setBorder(null);
+        cmdMonth.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmdMonthActionPerformed(evt);
+            }
+        });
         MY.add(cmdMonth);
 
         lb.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -251,10 +261,25 @@ public final class Datechooser extends javax.swing.JPanel {
         cmdYear.setForeground(new java.awt.Color(255, 255, 255));
         cmdYear.setText("2025");
         cmdYear.setBorder(null);
+        cmdYear.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmdYearActionPerformed(evt);
+            }
+        });
         MY.add(cmdYear);
 
         cmdPrevious.setBackground(new java.awt.Color(51, 102, 0));
         cmdPrevious.setIcon(new javax.swing.ImageIcon(getClass().getResource("/components/date/previous.png"))); // NOI18N
+        cmdPrevious.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmdPreviousActionPerformed(evt);
+            }
+        });
+        cmdPrevious.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                cmdPreviousKeyPressed(evt);
+            }
+        });
 
         javax.swing.GroupLayout headerLayout = new javax.swing.GroupLayout(header);
         header.setLayout(headerLayout);
@@ -427,19 +452,8 @@ public final class Datechooser extends javax.swing.JPanel {
         STATUS = 1;
     }
 
-
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLayeredPane MY;
-    private javax.swing.JButton cmdForward;
-    private javax.swing.JButton cmdMonth;
-    private javax.swing.JButton cmdPrevious;
-    private javax.swing.JButton cmdYear;
-    private javax.swing.JPanel header;
-    private javax.swing.JLabel lb;
-    private javax.swing.JPopupMenu popup;
-    private components.date.Slider slide;
-    // End of variables declaration//GEN-END:variables
-
+//    ****************** COUCOU **********************
+    
     public SelectedDate getSelectedDate() {
         return selectedDate;
     }
@@ -469,5 +483,18 @@ public final class Datechooser extends javax.swing.JPanel {
             toDay(false);
         }
     }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLayeredPane MY;
+    private javax.swing.JButton cmdForward;
+    private javax.swing.JButton cmdMonth;
+    private javax.swing.JButton cmdPrevious;
+    private javax.swing.JButton cmdYear;
+    private javax.swing.JPanel header;
+    private javax.swing.JLabel lb;
+    private javax.swing.JPopupMenu popup;
+    private components.date.Slider slide;
+    // End of variables declaration//GEN-END:variables
+
 
 }
