@@ -1,6 +1,10 @@
 
 import connexionDB.connexion;
 import java.awt.Color;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JFrame;
@@ -9,11 +13,16 @@ import pages.page;
 
 public final class main extends javax.swing.JFrame {
 
+    public static Connection con = null;
+    public static ResultSet resul = null;
+    public static PreparedStatement prepare = null;
+
 //    Graphics grphcs;
     public main() {
         initComponents();
         this.setLocationRelativeTo(null);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        con = connexionDB.connexion.connex;
         ControlControl();
     }
 
@@ -120,23 +129,41 @@ public final class main extends javax.swing.JFrame {
 
     private void ConnexionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ConnexionActionPerformed
 
-        System.out.println(email.getText());
-        System.out.println(password.getPassword());
-        if (email.getText().equals("")) {
-//            JOptionPane.showMessageDialog(null, "Veuillez remplir le champ email.");
-            email.setHelperText("Veuillez remplir le champ email.");
-            email.grabFocus();
-//            Color lineColor = new Color(3, 155, 216);
-//        } else if (password.getPassword().equals("")) {
-        } else if (password.getText().equals("")) {
-//            JOptionPane.showMessageDialog(null, "Veuillez remplir le champ mot de passe.");
-            password.setHelperText("Veuillez remplir le champ mot de passe.");
-            password.grabFocus();
-        } else {
-            page pagex = new page();
-            pagex.setVisible(true);
-            this.hide();
-        }
+        page pagex = new page();
+        pagex.setVisible(true);
+        this.setVisible(false);
+
+//        String Email = email.getText();
+//        char[] Password = password.getPassword();
+//
+//        if (Email.isEmpty()) {
+//            email.setHelperText("Veuillez remplir le champ email.");
+//            email.grabFocus();
+////             email.setBackground(Color.PINK);
+//        } else if (password.getText().isEmpty()) {
+//            password.setHelperText("Veuillez remplir le champ mot de passe.");
+//            password.grabFocus();
+//        } else {
+//            try {
+//                String request = "SELECT userid, username, useremail FROM users WHERE useremail = ? AND userpassword = ?";
+//                prepare = con.prepareStatement(request);
+//                prepare.setString(1, Email);
+//                prepare.setString(2, new String(Password));
+//                ResultSet result = prepare.executeQuery();
+//
+//                if (result.next()) {
+//                    // Email and password are correct
+//                    page pagex = new page();
+//                    pagex.setVisible(true);
+//                    this.setVisible(false);
+//                } else {
+//                    // Email or password is incorrect
+//                    JOptionPane.showMessageDialog(this, "Email ou mot de passe incorrect.", "Erreur de connexion", JOptionPane.ERROR_MESSAGE);
+//                }
+//            } catch (SQLException ex) {
+//                Logger.getLogger(main.class.getName()).log(Level.SEVERE, null, ex);
+//            }
+//        }
     }//GEN-LAST:event_ConnexionActionPerformed
 
     /**

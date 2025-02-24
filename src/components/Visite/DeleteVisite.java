@@ -1,5 +1,6 @@
 package components.Visite;
 
+import components.Form.form_4;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -7,7 +8,7 @@ import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JFrame;
-import pages.page;
+//import pages.page;
 
 public final class DeleteVisite extends javax.swing.JFrame {
 
@@ -116,7 +117,7 @@ public final class DeleteVisite extends javax.swing.JFrame {
 
     public void RecuperationData() {
         try {
-            page information = new page();
+            form_4 information = new form_4();
             information.ControlsButtonVisite();
             String recuprer = information.GetTableResultVisite();
             String recuprer_2 = information.GetTableResultVisite_2();

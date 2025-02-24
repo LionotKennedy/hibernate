@@ -1,18 +1,24 @@
 package pages;
 
-import components.Delete;
+import components.Form.form_1;
+import components.Form.form_2;
+import components.Form.form_3;
+import components.Form.form_4;
+import components.medecins.Delete;
 import components.Patient.Add;
 import components.Patient.DeletePat;
 import components.Patient.UpdatePat;
 import components.Visite.AddVisite;
 import components.Visite.DeleteVisite;
 import components.Visite.UpdateVisite;
+import components.event.EventMenu;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import components.add;
-import components.update;
+import components.medecins.add;
+import components.medecins.update;
 import static connexionDB.connexion.connex;
+import java.awt.Component;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -42,19 +48,44 @@ public final class page extends javax.swing.JFrame {
         ControlsButtonPat();
         DisplayVisite();
         ControlsButtonVisite();
-        // Définir la taille maximale
-//        this.setMaximumSize(new Dimension(1300, 800));
-        // Définir la taille minimale
-//        this.setMinimumSize(new Dimension(1195, 623));
-        // Désactive la redimension de la fenêtre
-//        this.setResizable(false);
-//        setSize(1195, 623);
+
+        EventMenu event = new EventMenu() {
+            @Override
+            public void selected(int index) {
+                if (index == 0) {
+                    showForm(new form_1());
+                    System.out.println("0");
+                } else if (index == 1) {
+                    showForm(new form_2());
+                     System.out.println("1");
+                } else if (index == 2) {
+                    showForm(new form_3());
+                    System.out.println("2");
+                } else if (index == 3) {
+                    showForm(new form_4());
+                    System.out.println("3");
+                }else {
+//                    showForm(new form_2());
+                    System.out.println("4");
+                }
+            }
+        };
+        menu1.initMenu(event);
+        showForm(new form_1());
+    }
+
+    private void showForm(Component com) {
+        contenair.removeAll();
+        contenair.add(com);
+        contenair.revalidate();
+        contenair.repaint();
     }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        roundPanel1 = new components.controls.RoundPanel();
         contenair = new javax.swing.JPanel();
         add = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -72,10 +103,15 @@ public final class page extends javax.swing.JFrame {
         UpdateVisite = new javax.swing.JButton();
         DeleteVisite = new javax.swing.JButton();
         searchPat = new components.controls_2.TextField();
+        header1 = new components.component.Header();
+        menu1 = new components.component.Menu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        contenair.setBackground(new java.awt.Color(0, 204, 255));
+        roundPanel1.setBackground(new java.awt.Color(0, 0, 0));
+        roundPanel1.setPreferredSize(new java.awt.Dimension(1371, 730));
+
+        contenair.setLayout(new java.awt.BorderLayout());
 
         add.setText("Add");
         add.addActionListener(new java.awt.event.ActionListener() {
@@ -83,6 +119,7 @@ public final class page extends javax.swing.JFrame {
                 addActionPerformed(evt);
             }
         });
+        contenair.add(add, java.awt.BorderLayout.CENTER);
 
         Table_Med.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -110,12 +147,15 @@ public final class page extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(Table_Med);
 
+        contenair.add(jScrollPane1, java.awt.BorderLayout.PAGE_START);
+
         UpdateMed.setText("Update");
         UpdateMed.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 UpdateMedActionPerformed(evt);
             }
         });
+        contenair.add(UpdateMed, java.awt.BorderLayout.PAGE_END);
 
         delete_Med.setText("Delete");
         delete_Med.addActionListener(new java.awt.event.ActionListener() {
@@ -123,6 +163,7 @@ public final class page extends javax.swing.JFrame {
                 delete_MedActionPerformed(evt);
             }
         });
+        contenair.add(delete_Med, java.awt.BorderLayout.LINE_END);
 
         AddPat.setText("AddPat");
         AddPat.addActionListener(new java.awt.event.ActionListener() {
@@ -130,6 +171,7 @@ public final class page extends javax.swing.JFrame {
                 AddPatActionPerformed(evt);
             }
         });
+        contenair.add(AddPat, java.awt.BorderLayout.LINE_START);
 
         Table_Pat.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -152,12 +194,15 @@ public final class page extends javax.swing.JFrame {
         });
         jScrollPane2.setViewportView(Table_Pat);
 
+        contenair.add(jScrollPane2, java.awt.BorderLayout.CENTER);
+
         UpdatePatbtn.setText("UpdatePat");
         UpdatePatbtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 UpdatePatbtnActionPerformed(evt);
             }
         });
+        contenair.add(UpdatePatbtn, java.awt.BorderLayout.CENTER);
 
         DeletePat.setText("DeletePat");
         DeletePat.addActionListener(new java.awt.event.ActionListener() {
@@ -165,6 +210,7 @@ public final class page extends javax.swing.JFrame {
                 DeletePatActionPerformed(evt);
             }
         });
+        contenair.add(DeletePat, java.awt.BorderLayout.CENTER);
 
         AddVisite.setText("AddVisite");
         AddVisite.addActionListener(new java.awt.event.ActionListener() {
@@ -172,6 +218,7 @@ public final class page extends javax.swing.JFrame {
                 AddVisiteActionPerformed(evt);
             }
         });
+        contenair.add(AddVisite, java.awt.BorderLayout.CENTER);
 
         TableVisiter.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -194,12 +241,15 @@ public final class page extends javax.swing.JFrame {
         });
         jScrollPane3.setViewportView(TableVisiter);
 
+        contenair.add(jScrollPane3, java.awt.BorderLayout.CENTER);
+
         UpdateVisite.setText("UpdateVisite");
         UpdateVisite.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 UpdateVisiteActionPerformed(evt);
             }
         });
+        contenair.add(UpdateVisite, java.awt.BorderLayout.CENTER);
 
         DeleteVisite.setText("DeletePat");
         DeleteVisite.addActionListener(new java.awt.event.ActionListener() {
@@ -207,6 +257,7 @@ public final class page extends javax.swing.JFrame {
                 DeleteVisiteActionPerformed(evt);
             }
         });
+        contenair.add(DeleteVisite, java.awt.BorderLayout.CENTER);
 
         searchPat.setLabelText("Recherche");
         searchPat.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -214,83 +265,41 @@ public final class page extends javax.swing.JFrame {
                 searchPatKeyReleased(evt);
             }
         });
+        contenair.add(searchPat, java.awt.BorderLayout.CENTER);
 
-        javax.swing.GroupLayout contenairLayout = new javax.swing.GroupLayout(contenair);
-        contenair.setLayout(contenairLayout);
-        contenairLayout.setHorizontalGroup(
-            contenairLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(contenairLayout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addGroup(contenairLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(searchPat, javax.swing.GroupLayout.DEFAULT_SIZE, 694, Short.MAX_VALUE)
-                    .addGroup(contenairLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 694, Short.MAX_VALUE)
-                        .addComponent(jScrollPane1)
-                        .addComponent(jScrollPane3)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
-                .addGroup(contenairLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, contenairLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(AddVisite, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                        .addComponent(AddPat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(delete_Med, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(UpdateMed, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(add, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(UpdatePatbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                        .addComponent(DeletePat, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                        .addComponent(UpdateVisite, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                    .addComponent(DeleteVisite, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(0, 40, Short.MAX_VALUE))
+        javax.swing.GroupLayout roundPanel1Layout = new javax.swing.GroupLayout(roundPanel1);
+        roundPanel1.setLayout(roundPanel1Layout);
+        roundPanel1Layout.setHorizontalGroup(
+            roundPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(roundPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(menu1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(contenair, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+            .addComponent(header1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
-        contenairLayout.setVerticalGroup(
-            contenairLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(contenairLayout.createSequentialGroup()
-                .addGap(29, 29, 29)
-                .addGroup(contenairLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(contenairLayout.createSequentialGroup()
-                        .addComponent(add, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(UpdateMed, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(delete_Med, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(26, 26, 26)
-                .addGroup(contenairLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(contenairLayout.createSequentialGroup()
-                        .addComponent(AddPat, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(29, 29, 29)
-                        .addComponent(UpdatePatbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(DeletePat, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(34, 34, 34)
-                .addGroup(contenairLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(contenairLayout.createSequentialGroup()
-                        .addComponent(AddVisite, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(35, 35, 35)
-                        .addComponent(UpdateVisite, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(30, 30, 30)
-                        .addComponent(DeleteVisite, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(searchPat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(15, Short.MAX_VALUE))
+        roundPanel1Layout.setVerticalGroup(
+            roundPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, roundPanel1Layout.createSequentialGroup()
+                .addGap(0, 0, 0)
+                .addComponent(header1, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(roundPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(menu1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(contenair, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(21, 21, 21)
-                .addComponent(contenair, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(roundPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 1377, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(contenair, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+            .addComponent(roundPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 748, Short.MAX_VALUE)
         );
 
         pack();
@@ -629,7 +638,9 @@ public final class page extends javax.swing.JFrame {
         try {
             String search = searchPat.getText().trim().toLowerCase();
             System.out.println(search);
-            String request = "SELECT codepat AS \"CODE\",nom_pat AS \"NOM\",prenom_pat AS \"PRENOM\",sexe_pat AS \"SEX\",adresse_pat AS \"ADRESSE\" FROM patients WHERE codepat LIKE ? OR LOWER(nom_pat) LIKE ?";
+            String request = "SELECT codepat AS \"CODE\", nom_pat AS \"NOM\", prenom_pat AS \"PRENOM\", sexe_pat AS \"SEX\", adresse_pat AS \"ADRESSE\" "
+                    + "FROM patients "
+                    + "WHERE CAST(codepat AS VARCHAR) LIKE ? OR LOWER(nom_pat) LIKE ?";
             prepare = connex.prepareStatement(request);
             prepare.setString(1, "%" + search + "%");
             prepare.setString(2, "%" + search + "%");
@@ -704,9 +715,12 @@ public final class page extends javax.swing.JFrame {
     private javax.swing.JButton add;
     private javax.swing.JPanel contenair;
     private javax.swing.JButton delete_Med;
+    private components.component.Header header1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
+    private components.component.Menu menu1;
+    private components.controls.RoundPanel roundPanel1;
     private components.controls_2.TextField searchPat;
     // End of variables declaration//GEN-END:variables
 }

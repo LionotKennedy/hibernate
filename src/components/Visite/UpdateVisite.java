@@ -1,5 +1,8 @@
 package components.Visite;
 
+import components.Form.form_4;
+import components.controls_2.DateField;
+import java.awt.Dimension;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -11,7 +14,7 @@ import java.util.logging.Logger;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
-import pages.page;
+//import pages.page;
 
 public final class UpdateVisite extends javax.swing.JFrame {
 
@@ -40,7 +43,7 @@ public final class UpdateVisite extends javax.swing.JFrame {
         MedCombo = new components.combobox.Combobox();
         PatCombo = new components.combobox.Combobox();
         CancelVisi = new components.controls.ButtonOutLine();
-        AjouterVisite = new components.controls.Button();
+        UpdateVisite = new components.controls.Button();
         DateVisite = new com.toedter.calendar.JDateChooser();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -57,11 +60,11 @@ public final class UpdateVisite extends javax.swing.JFrame {
             }
         });
 
-        AjouterVisite.setBackground(new java.awt.Color(0, 153, 204));
-        AjouterVisite.setText("Ajouter");
-        AjouterVisite.addActionListener(new java.awt.event.ActionListener() {
+        UpdateVisite.setBackground(new java.awt.Color(0, 153, 204));
+        UpdateVisite.setText("Ajouter");
+        UpdateVisite.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                AjouterVisiteActionPerformed(evt);
+                UpdateVisiteActionPerformed(evt);
             }
         });
 
@@ -70,18 +73,18 @@ public final class UpdateVisite extends javax.swing.JFrame {
         ContenaireVisiteLayout.setHorizontalGroup(
             ContenaireVisiteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(ContenaireVisiteLayout.createSequentialGroup()
-                .addContainerGap(63, Short.MAX_VALUE)
-                .addComponent(CancelVisi, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(31, 31, 31)
-                .addComponent(AjouterVisite, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(17, 17, 17))
-            .addGroup(ContenaireVisiteLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(ContenaireVisiteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(MedCombo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(PatCombo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(DateVisite, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ContenaireVisiteLayout.createSequentialGroup()
+                .addContainerGap(63, Short.MAX_VALUE)
+                .addComponent(CancelVisi, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(31, 31, 31)
+                .addComponent(UpdateVisite, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(17, 17, 17))
         );
         ContenaireVisiteLayout.setVerticalGroup(
             ContenaireVisiteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -95,7 +98,7 @@ public final class UpdateVisite extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 121, Short.MAX_VALUE)
                 .addGroup(ContenaireVisiteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(CancelVisi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(AjouterVisite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(UpdateVisite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(32, 32, 32))
         );
 
@@ -125,7 +128,7 @@ public final class UpdateVisite extends javax.swing.JFrame {
 
     public void RecuperationData() {
         try {
-            page information = new page();
+            form_4 information = new form_4();
             information.ControlsButtonVisite();
             String recuprer = information.GetTableResultVisite();
             String recuprer_2 = information.GetTableResultVisite_2();
@@ -184,7 +187,7 @@ public final class UpdateVisite extends javax.swing.JFrame {
 
     public void RecuperationData2() {
         try {
-            page information = new page();
+            form_4 information = new form_4();
             information.ControlsButtonVisite();
             String recuprer = information.GetTableResultVisite();
             String recuprer_2 = information.GetTableResultVisite_2();
@@ -245,43 +248,56 @@ public final class UpdateVisite extends javax.swing.JFrame {
 
     }
 
-    private void AjouterVisiteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AjouterVisiteActionPerformed
+    private void UpdateVisiteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateVisiteActionPerformed
+
         try {
-            Date datevise = DateVisite.getDate();
-            System.out.println(datevise);
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
             String dateFormat = sdf.format(DateVisite.getDate());
-            String medecins = MedCombo.getSelectedItem().toString();
-            String patients = PatCombo.getSelectedItem().toString();
-            System.out.println("Salut 1 : " + medecins);
-            System.out.println("Salut 2 : " + patients);
-            System.out.println("Salut 3 : " + dateFormat);
-            System.out.println("Salut 4 : " + codeVisite);
+            int medecins = Integer.parseInt(MedCombo.getSelectedItem().toString());
+            int patients = Integer.parseInt(PatCombo.getSelectedItem().toString());
+            int codeVisiteInt = Integer.parseInt(codeVisite); // Assuming codeVisite is a class variable
 
-            String verify = "SELECT COUNT(*) FROM visiters WHERE codemed = '" + medecins + "' AND codepat = '" + patients + "' AND date_visite = '" + dateFormat + "' ";
+            // Check if a visit with the same details already exists
+            String verify = "SELECT COUNT(*) FROM visiters WHERE codemed = ? AND codepat = ? AND date_visite = ? AND codevis != ?";
             prepare = con.prepareStatement(verify);
+            prepare.setInt(1, medecins);
+            prepare.setInt(2, patients);
+            prepare.setDate(3, java.sql.Date.valueOf(dateFormat));
+            prepare.setInt(4, codeVisiteInt);
             resul = prepare.executeQuery();
-            int count = 2;
+
+            int count = 0;
             if (resul.next()) {
                 count = resul.getInt(1);
             }
             resul.close();
             prepare.close();
-            if (count > 1) {
-                JOptionPane.showMessageDialog(null, "La date est deja accupée, choisi une autre date....");
+
+            if (count > 0) {
+                JOptionPane.showMessageDialog(null, "Ce rendez-vous existe déjà. Veuillez choisir une autre date ou un autre médecin/patient.");
             } else {
-                String requete = "UPDATE visiters SET codemed='" + medecins + "', codepat='" + patients + "', date_visite='" + dateFormat + "' WHERE codevis='" + codeVisite + "' ";
+                String requete = "UPDATE visiters SET codemed=?, codepat=?, date_visite=? WHERE codevis=?";
                 prepare = con.prepareStatement(requete);
-                prepare.execute();
-                this.hide();
-                instant = true;
+                prepare.setInt(1, medecins);
+                prepare.setInt(2, patients);
+                prepare.setDate(3, java.sql.Date.valueOf(dateFormat));
+                prepare.setInt(4, codeVisiteInt);
+                prepare.executeUpdate();
+
+                JOptionPane.showMessageDialog(null, "Le rendez-vous a été mis à jour avec succès.");
                 this.dispose();
+                instant = true;
             }
         } catch (SQLException ex) {
             Logger.getLogger(UpdateVisite.class.getName()).log(Level.SEVERE, null, ex);
-            JOptionPane.showMessageDialog(null, "La date est deja accupée, choisi une autre date....");
+            JOptionPane.showMessageDialog(null, "Une erreur s'est produite lors de la mise à jour du rendez-vous.");
+        } catch (NumberFormatException ex) {
+            Logger.getLogger(UpdateVisite.class.getName()).log(Level.SEVERE, null, ex);
+            JOptionPane.showMessageDialog(null, "Erreur de format : assurez-vous que les codes médecin et patient sont des nombres valides.");
         }
-    }//GEN-LAST:event_AjouterVisiteActionPerformed
+
+
+    }//GEN-LAST:event_UpdateVisiteActionPerformed
 
     private void CancelVisiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CancelVisiActionPerformed
         instant = true;
@@ -298,11 +314,11 @@ public final class UpdateVisite extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private components.controls.Button AjouterVisite;
     private components.controls.ButtonOutLine CancelVisi;
     private javax.swing.JPanel ContenaireVisite;
     private com.toedter.calendar.JDateChooser DateVisite;
     private components.combobox.Combobox MedCombo;
     private components.combobox.Combobox PatCombo;
+    private components.controls.Button UpdateVisite;
     // End of variables declaration//GEN-END:variables
 }

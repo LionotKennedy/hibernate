@@ -1,11 +1,12 @@
 package components.Patient;
 
+import components.Form.form_3;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import javax.swing.JFrame;
-import pages.page;
+//import pages.page;
 
 public final class DeletePat extends javax.swing.JFrame {
 
@@ -114,7 +115,7 @@ public final class DeletePat extends javax.swing.JFrame {
 
     public void RecuperationData() {
         try {
-            page information = new page();
+            form_3 information = new form_3();
             information.ControlsButtonPat();
             String recuprer = information.GetTableResultPat();
             String request = "SELECT * FROM patients WHERE codepat ='" + recuprer + "' ";

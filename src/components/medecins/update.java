@@ -1,0 +1,227 @@
+package components.medecins;
+
+import components.Form.form_2;
+import javax.swing.JFrame;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+//import pages.page;
+
+public final class update extends javax.swing.JFrame {
+
+    public static Connection con = null;
+    public static ResultSet resul = null;
+    public static PreparedStatement prepare = null;
+
+    static boolean instant;
+
+    public update() {
+        initComponents();
+        this.setLocationRelativeTo(null);
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        con = connexionDB.connexion.connex;
+        RecuperationData();
+        code_Med.setVisible(false);
+        instant = false;
+    }
+
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        container = new javax.swing.JPanel();
+        nom_Med = new components.controls_2.TextField();
+        prenom_Med = new components.controls_2.TextField();
+        grade_Med = new components.controls_2.TextField();
+        UpdateMed = new components.controls.Button();
+        annuleMed = new components.controls.ButtonOutLine();
+        code_Med = new components.controls_2.TextField();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        nom_Med.setLabelText("Nom");
+        nom_Med.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                nom_MedActionPerformed(evt);
+            }
+        });
+
+        prenom_Med.setLabelText("Prénom");
+
+        grade_Med.setLabelText("Grade");
+
+        UpdateMed.setBackground(new java.awt.Color(0, 153, 255));
+        UpdateMed.setText("Modifier");
+        UpdateMed.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                UpdateMedActionPerformed(evt);
+            }
+        });
+
+        annuleMed.setBackground(new java.awt.Color(0, 153, 204));
+        annuleMed.setText("Annuler");
+        annuleMed.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                annuleMedActionPerformed(evt);
+            }
+        });
+
+        code_Med.setLabelText("Code");
+        code_Med.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                code_MedActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout containerLayout = new javax.swing.GroupLayout(container);
+        container.setLayout(containerLayout);
+        containerLayout.setHorizontalGroup(
+            containerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(containerLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(containerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(nom_Med, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, containerLayout.createSequentialGroup()
+                        .addComponent(grade_Med, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addContainerGap())))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, containerLayout.createSequentialGroup()
+                .addGap(74, 74, 74)
+                .addComponent(annuleMed, javax.swing.GroupLayout.DEFAULT_SIZE, 128, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addComponent(UpdateMed, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(19, 19, 19))
+            .addGroup(containerLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(code_Med, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, containerLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(prenom_Med, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        containerLayout.setVerticalGroup(
+            containerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(containerLayout.createSequentialGroup()
+                .addGap(13, 13, 13)
+                .addComponent(code_Med, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(nom_Med, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(prenom_Med, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(grade_Med, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 97, Short.MAX_VALUE)
+                .addGroup(containerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(UpdateMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(annuleMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(40, 40, 40))
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(container, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(container, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    public boolean isInstant() {
+        return instant;
+    }
+
+    public void RecuperationData() {
+        try {
+            form_2 information = new form_2();
+            information.Recuperation();
+            String recuprer = information.GetTableResult();
+            String request = "SELECT * FROM medecins WHERE codemed ='" + recuprer + "' ";
+            prepare = con.prepareStatement(request);
+            resul = prepare.executeQuery();
+            if (resul.next()) {
+                String A1 = resul.getString("codemed");
+                code_Med.setText(A1);
+
+                String A2 = resul.getString("nom_med");
+                nom_Med.setText(A2);
+                System.out.println(A2);
+
+                String A3 = resul.getString("prenom_med");
+                prenom_Med.setText(A3);
+                System.out.println(A3);
+
+                String A4 = resul.getString("grade_med");
+                grade_Med.setText(A4);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(update.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    private void nom_MedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nom_MedActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_nom_MedActionPerformed
+
+    private void UpdateMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateMedActionPerformed
+        try {
+            String A1 = code_Med.getText();
+            String A2 = nom_Med.getText();
+            String A3 = prenom_Med.getText();
+            String A4 = grade_Med.getText();
+            System.out.println(A1);
+            System.out.println(A2);
+            System.out.println(A3);
+            System.out.println(A4);
+
+            String requete = "UPDATE medecins SET nom_med='" + A2 + "', prenom_med='" + A3 + "', grade_med='" + A4 + "' WHERE codemed='" + A1 + "' ";
+            prepare = con.prepareStatement(requete);
+            prepare.execute();
+            this.hide();
+            instant = true;
+            this.dispose();
+        } catch (SQLException ex) {
+            Logger.getLogger(update.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }//GEN-LAST:event_UpdateMedActionPerformed
+
+    private void annuleMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_annuleMedActionPerformed
+        instant = true;
+        this.dispose();
+    }//GEN-LAST:event_annuleMedActionPerformed
+
+    private void code_MedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_code_MedActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_code_MedActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        java.awt.EventQueue.invokeLater(() -> {
+            new update().setVisible(true);
+        });
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private components.controls.Button UpdateMed;
+    private components.controls.ButtonOutLine annuleMed;
+    private components.controls_2.TextField code_Med;
+    private javax.swing.JPanel container;
+    private components.controls_2.TextField grade_Med;
+    private components.controls_2.TextField nom_Med;
+    private components.controls_2.TextField prenom_Med;
+    // End of variables declaration//GEN-END:variables
+}

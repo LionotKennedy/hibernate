@@ -1,0 +1,298 @@
+package components.Form;
+
+import components.Patient.DeletePat;
+import components.Patient.UpdatePat;
+import components.Patient.Add;
+import static connexionDB.connexion.connex;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import net.proteanit.sql.DbUtils;
+import pages.page;
+
+public final class form_3 extends javax.swing.JPanel {
+
+    public static Connection con = null;
+    public static ResultSet resul = null;
+    public static PreparedStatement prepare = null;
+
+    static String dataProject;
+    static String dataProjectPat;
+    static String dataProjectVisite;
+    static String dataProjectVisite_2;
+    static String dataProjectVisite_3;
+
+    public form_3() {
+        initComponents();
+        con = connexionDB.connexion.connex;
+        DisplayPat();
+        ControlsButtonPat();
+    }
+
+//  *********  RECUPERATION PATIENTS *********
+    public void RecuperationPat() {
+        try {
+            int row = Table_Pat.getSelectedRow();
+            if (row != -1) { // Vérifier si une ligne est sélectionnée
+                form_3.dataProjectPat = (Table_Pat.getModel().getValueAt(row, 0).toString());
+                // Reste du code de récupération des données
+                String request = "SELECT * FROM patients WHERE codepat='" + dataProjectPat + "' ";
+                prepare = connex.prepareStatement(request);
+                resul = prepare.executeQuery();
+
+                if (resul.next()) {
+                    String R1 = resul.getString("codepat");
+                    System.out.println(R1);
+                    String R2 = resul.getString("nom_pat");
+                    System.out.println(R2);
+                    String R3 = resul.getString("prenom_pat");
+                    System.out.println(R3);
+                    String R4 = resul.getString("sexe_pat");
+                    System.out.println(R4);
+                    String R5 = resul.getString("adresse_pat");
+                    System.out.println(R5);
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+    }
+//  *********  ENDING PATIENT *********
+
+//  *********  RECUPERATION PATIENTS *********
+    public String GetTableResultPat() {
+        return dataProjectPat;
+    }
+//  *********  ENDING PATIENTS *********
+
+//  *********  RECUPERATION MEDECINS *********
+    public void ControlsButtonPat() {
+        UpdatePatbtn.setEnabled(false);
+        DeletePat.setEnabled(false);
+    }
+//  *********  ENDING MEDECINS *********
+
+//  *********  DISPLAY PATIENTS *********
+    public final void DisplayPat() {
+        try {
+            String request = "SELECT codepat AS \"CODE\",nom_pat AS \"NOM\",prenom_pat AS \"PRENOM\",sexe_pat AS \"SEX\",adresse_pat AS \"ADRESSE\" FROM patients ORDER BY codepat ASC";
+            prepare = connex.prepareStatement(request);
+            resul = prepare.executeQuery();
+            Table_Pat.setModel(DbUtils.resultSetToTableModel(resul));
+        } catch (SQLException ex) {
+            Logger.getLogger(page.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+//  *********  ENDING MEDECINS *********
+
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jPanel1 = new javax.swing.JPanel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        Table_Pat = new components.Table.Table();
+        AddPat = new javax.swing.JButton();
+        UpdatePatbtn = new javax.swing.JButton();
+        DeletePat = new javax.swing.JButton();
+        searchPat = new components.controls_2.TextField();
+
+        jPanel1.setBackground(new java.awt.Color(0, 204, 204));
+
+        Table_Pat.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "Code", "Nom", "Prénom", "Sex", "Adresse"
+            }
+        ));
+        Table_Pat.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                Table_PatMouseClicked(evt);
+            }
+            public void mouseReleased(java.awt.event.MouseEvent evt) {
+                Table_PatMouseReleased(evt);
+            }
+        });
+        jScrollPane2.setViewportView(Table_Pat);
+
+        AddPat.setText("AddPat");
+        AddPat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                AddPatActionPerformed(evt);
+            }
+        });
+
+        UpdatePatbtn.setText("UpdatePat");
+        UpdatePatbtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                UpdatePatbtnActionPerformed(evt);
+            }
+        });
+
+        DeletePat.setText("DeletePat");
+        DeletePat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                DeletePatActionPerformed(evt);
+            }
+        });
+
+        searchPat.setLabelText("Recherche");
+        searchPat.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                searchPatKeyReleased(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 694, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(searchPat, javax.swing.GroupLayout.PREFERRED_SIZE, 694, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGap(7, 7, 7)
+                        .addComponent(AddPat, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(51, 51, 51)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(UpdatePatbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(DeletePat, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(42, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(25, 25, 25)
+                .addComponent(searchPat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(21, 21, 21)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(AddPat, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(54, 54, 54)
+                        .addComponent(UpdatePatbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(45, 45, 45)
+                        .addComponent(DeletePat, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 326, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(143, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+    }// </editor-fold>//GEN-END:initComponents
+
+//  *********  CLICK TABLE PATIENTS *********
+    private void Table_PatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Table_PatMouseClicked
+        RecuperationPat();
+    }//GEN-LAST:event_Table_PatMouseClicked
+//  *********  ENDING PATIENTS *********
+
+//  *********  ACT PATIENTS *********    
+    private void Table_PatMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Table_PatMouseReleased
+        UpdatePatbtn.setEnabled(true);
+        DeletePat.setEnabled(true);
+    }//GEN-LAST:event_Table_PatMouseReleased
+//  *********  ENDING PATIENTS *********
+    
+//  *********  ADD PATIENT *********
+    private void AddPatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddPatActionPerformed
+        Add add_pat = new Add();
+        add_pat.setVisible(true);
+        add_pat.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosed(java.awt.event.WindowEvent e) {
+                if (add_pat.isInstant()) {
+                    DisplayPat();
+                }
+            }
+        });
+    }//GEN-LAST:event_AddPatActionPerformed
+//  *********  ENDING PATIENTS *********
+ 
+//  *********  UPDATE PATIENTS *********    
+    private void UpdatePatbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdatePatbtnActionPerformed
+        UpdatePat updatePat = new UpdatePat();
+        updatePat.setVisible(true);
+        updatePat.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosed(java.awt.event.WindowEvent e) {
+                if (updatePat.isInstant()) {
+                    DisplayPat();
+                    ControlsButtonPat();
+                }
+            }
+        });
+    }//GEN-LAST:event_UpdatePatbtnActionPerformed
+//  *********  ENDING PATIENTS *********
+
+//  *********  DELETE PATIENTS *********    
+    private void DeletePatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeletePatActionPerformed
+        DeletePat deletepat = new DeletePat();
+        deletepat.setVisible(true);
+        deletepat.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosed(java.awt.event.WindowEvent e) {
+                if (deletepat.isInstant()) {
+                    DisplayPat();
+                    ControlsButtonPat();
+                }
+            }
+        });
+    }//GEN-LAST:event_DeletePatActionPerformed
+//  *********  ENDING PATIENTS *********
+    
+ //  *********  SEARCH PATIENTS *********   
+    private void searchPatKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_searchPatKeyReleased
+        try {
+            String search = searchPat.getText().trim().toLowerCase();
+            System.out.println(search);
+            String request = "SELECT codepat AS \"CODE\", nom_pat AS \"NOM\", prenom_pat AS \"PRENOM\", sexe_pat AS \"SEX\", adresse_pat AS \"ADRESSE\" "
+                    + "FROM patients "
+                    + "WHERE CAST(codepat AS VARCHAR) LIKE ? OR LOWER(nom_pat) LIKE ?";
+            prepare = connex.prepareStatement(request);
+            prepare.setString(1, "%" + search + "%");
+            prepare.setString(2, "%" + search + "%");
+            resul = prepare.executeQuery();
+            Table_Pat.setModel(DbUtils.resultSetToTableModel(resul));
+        } catch (SQLException ex) {
+            Logger.getLogger(page.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }//GEN-LAST:event_searchPatKeyReleased
+//  *********  ENDING PATIENTS *********
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AddPat;
+    private javax.swing.JButton DeletePat;
+    private components.Table.Table Table_Pat;
+    private javax.swing.JButton UpdatePatbtn;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private components.controls_2.TextField searchPat;
+    // End of variables declaration//GEN-END:variables
+}
