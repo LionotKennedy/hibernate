@@ -1,0 +1,1 @@
+com.centremedical.util.HibernateUtil

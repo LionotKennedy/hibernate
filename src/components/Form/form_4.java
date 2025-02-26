@@ -1,17 +1,14 @@
 package components.Form;
 
-import components.Visite.AddVisite;
-import components.Visite.DeleteVisite;
-import components.Visite.UpdateVisite;
-import static connexionDB.connexion.connex;
+import com.centremedical.dao.VisiterDAO;
+import com.centremedical.util.HibernateUtil;
+import com.modal.visite.AddVisite;
+import com.modal.visite.DeleteVisite;
+import com.modal.visite.UpdateVisite;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import net.proteanit.sql.DbUtils;
-import pages.page;
 
 public final class form_4 extends javax.swing.JPanel {
 
@@ -19,64 +16,19 @@ public final class form_4 extends javax.swing.JPanel {
     public static ResultSet resul = null;
     public static PreparedStatement prepare = null;
 
-
     static String dataProjectVisite;
-    static String dataProjectVisite_2;
-    static String dataProjectVisite_3;
 
     public form_4() {
         initComponents();
         con = connexionDB.connexion.connex;
-        DisplayVisite();
+//        DisplayVisite();
         ControlsButtonVisite();
+        DisplayVisite();
     }
-
-//  *********  RECUPERATION VISITERS *********
-    public void RecuperatioVisiters() {
-        try {
-            int row = TableVisiter.getSelectedRow();
-            if (row != -1) { // Vérifier si une ligne est sélectionnée
-                form_4.dataProjectVisite = (TableVisiter.getModel().getValueAt(row, 0).toString());
-                form_4.dataProjectVisite_2 = (TableVisiter.getModel().getValueAt(row, 1).toString());
-                form_4.dataProjectVisite_3 = (TableVisiter.getModel().getValueAt(row, 2).toString());
-                // Reste du code de récupération des données
-                String request = "SELECT * FROM visiters WHERE codemed='" + dataProjectVisite + "' AND codepat='" + dataProjectVisite_2 + "' AND date_visite='" + dataProjectVisite_3 + "' ";
-//                String request2 = "SELECT * FROM visiters WHERE  date_visite='" + dataProjectVisite_3 + "' ";
-                prepare = connex.prepareStatement(request);
-//                prepare = connex.prepareStatement(request2);
-                resul = prepare.executeQuery();
-
-                if (resul.next()) {
-                    String R1 = resul.getString("codemed");
-                    System.out.println(R1);
-                    String R2 = resul.getString("codepat");
-                    System.out.println(R2);
-                    String R3 = resul.getString("date_visite");
-                    System.out.println(R3);
-                }
-            }
-
-        } catch (SQLException e) {
-            System.out.println(e);
-        }
-    }
-//  *********  ENDING VISITERS *********
 
 //  *********  RECUPERATION VISITERS *********
     public String GetTableResultVisite() {
         return dataProjectVisite;
-    }
-//  *********  ENDING VISITERS *********
-
-//  *********  RECUPERATION VISITERS 2 *********
-    public String GetTableResultVisite_2() {
-        return dataProjectVisite_2;
-    }
-//  *********  ENDING VISITERS *********
-
-//  *********  RECUPERATION VISITERS 2 *********
-    public String GetTableResultVisite_3() {
-        return dataProjectVisite_3;
     }
 //  *********  ENDING VISITERS *********
 
@@ -88,17 +40,28 @@ public final class form_4 extends javax.swing.JPanel {
 //  *********  ENDING MEDECINS *********
 
 //  *********  DISPLAY VISITERS *********
-    public final void DisplayVisite() {
-        try {
-            String request = "SELECT codemed AS \"CODE MEDECINS\",codepat AS \"CODE PATIENTS\",date_visite AS \"DATE DE VISITE\" FROM visiters ORDER BY codevis ASC";
-            prepare = connex.prepareStatement(request);
-            resul = prepare.executeQuery();
-            TableVisiter.setModel(DbUtils.resultSetToTableModel(resul));
-        } catch (SQLException ex) {
-            Logger.getLogger(page.class.getName()).log(Level.SEVERE, null, ex);
-        }
+    public void DisplayVisite() {
+        VisiterDAO dao = new VisiterDAO(HibernateUtil.getSessionFactory());
+        ResultSet rs = dao.getVisiterAsResultSet();
+        TableVisiter.setModel(DbUtils.resultSetToTableModel(rs));
     }
 //  *********  ENDING VISITERS *********
+
+    private void RecuperatioVisiters(java.awt.event.MouseEvent evt) {
+        int selectedRow = TableVisiter.getSelectedRow(); // Récupérer l'index de la ligne sélectionnée
+
+        if (selectedRow >= 0) {
+            form_4.dataProjectVisite = (TableVisiter.getModel().getValueAt(selectedRow, 0).toString());
+            String id = TableVisiter.getValueAt(selectedRow, 0).toString();  // Récupère l'ID (colonne 0)
+            String codemed = TableVisiter.getValueAt(selectedRow, 1).toString();      // Colonne 1 (Nom)
+            String codepat = TableVisiter.getValueAt(selectedRow, 2).toString();   // Colonne 2 (Prénom)
+            String date = TableVisiter.getValueAt(selectedRow, 3).toString();    // Colonne 3 (Grade)
+
+            // Afficher les valeurs dans une boîte de dialogue ou dans un champ
+            System.out.println("id: " + id + ", codemed: " + codemed + ", codepat: " + codepat + ", date: " + date);
+
+        }
+    }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -205,7 +168,7 @@ public final class form_4 extends javax.swing.JPanel {
 
 //  *********  CLICK TABLE VISITE *********
     private void TableVisiterMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TableVisiterMouseClicked
-        RecuperatioVisiters();
+        RecuperatioVisiters(evt);
     }//GEN-LAST:event_TableVisiterMouseClicked
 //  *********  ENDING VISITE *********
 
@@ -231,7 +194,7 @@ public final class form_4 extends javax.swing.JPanel {
     }//GEN-LAST:event_AddVisiteActionPerformed
 //  *********  ENDING VISITE *********
 
-    //  *********  UPDATE VISITE *********   
+//  *********  UPDATE VISITE *********   
     private void UpdateVisiteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateVisiteActionPerformed
         UpdateVisite updateVisite = new UpdateVisite();
         updateVisite.setVisible(true);
@@ -272,4 +235,58 @@ public final class form_4 extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane3;
     // End of variables declaration//GEN-END:variables
+
+    //    public void RecuperatioVisiters() {
+//        try {
+//            int row = TableVisiter.getSelectedRow();
+//            if (row != -1) { // Vérifier si une ligne est sélectionnée
+//                form_4.dataProjectVisite = (TableVisiter.getModel().getValueAt(row, 0).toString());
+//                form_4.dataProjectVisite_2 = (TableVisiter.getModel().getValueAt(row, 1).toString());
+//                form_4.dataProjectVisite_3 = (TableVisiter.getModel().getValueAt(row, 2).toString());
+//                // Reste du code de récupération des données
+//                String request = "SELECT * FROM visiters WHERE codemed='" + dataProjectVisite + "' AND codepat='" + dataProjectVisite_2 + "' AND date_visite='" + dataProjectVisite_3 + "' ";
+////                String request2 = "SELECT * FROM visiters WHERE  date_visite='" + dataProjectVisite_3 + "' ";
+//                prepare = connex.prepareStatement(request);
+////                prepare = connex.prepareStatement(request2);
+//                resul = prepare.executeQuery();
+//
+//                if (resul.next()) {
+//                    String R1 = resul.getString("codemed");
+//                    System.out.println(R1);
+//                    String R2 = resul.getString("codepat");
+//                    System.out.println(R2);
+//                    String R3 = resul.getString("date_visite");
+//                    System.out.println(R3);
+//                }
+//            }
+//
+//        } catch (SQLException e) {
+//            System.out.println(e);
+//        }
+//    }
+    // Tu peux aussi afficher ces valeurs dans des `JTextField` si tu en as
+    // txtCodeMed.setText(codeMed);
+    // txtNom.setText(nom);
+    // txtPrenom.setText(prenom);
+    // txtGrade.setText(grade);
+//  *********  RECUPERATION VISITERS 2 *********
+//    public String GetTableResultVisite_2() {
+//        return dataProjectVisite_2;
+//    }
+//  *********  ENDING VISITERS *********
+//  *********  RECUPERATION VISITERS 2 *********
+//    public String GetTableResultVisite_3() {
+//        return dataProjectVisite_3;
+//    }
+//  *********  ENDING VISITERS *********
+    //    public final void DisplayVisite() {
+//        try {
+//            String request = "SELECT codemed AS \"CODE MEDECINS\",codepat AS \"CODE PATIENTS\",date_visite AS \"DATE DE VISITE\" FROM visiters ORDER BY codevis ASC";
+//            prepare = connex.prepareStatement(request);
+//            resul = prepare.executeQuery();
+//            TableVisiter.setModel(DbUtils.resultSetToTableModel(resul));
+//        } catch (SQLException ex) {
+//            Logger.getLogger(page.class.getName()).log(Level.SEVERE, null, ex);
+//        }
+//    }
 }

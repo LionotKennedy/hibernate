@@ -1,19 +1,15 @@
 package components.Form;
 
-import components.medecins.Delete;
-import components.medecins.add;
-import components.medecins.update;
-import static connexionDB.connexion.connex;
+import com.centremedical.dao.MedecinDAO;
+import com.centremedical.util.HibernateUtil;
+import com.modal.medecin.Delete;
+import com.modal.medecin.add;
+import com.modal.medecin.update;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import javax.swing.JFrame;
 import net.proteanit.sql.DbUtils;
-import pages.page;
 
 public final class form_2 extends javax.swing.JPanel {
 
@@ -22,17 +18,22 @@ public final class form_2 extends javax.swing.JPanel {
     public static PreparedStatement prepare = null;
 
     static String dataProject;
-    static String dataProjectPat;
-    static String dataProjectVisite;
-    static String dataProjectVisite_2;
-    static String dataProjectVisite_3;
 
     public form_2() {
         initComponents();
         con = connexionDB.connexion.connex;
-        DisplayMed();
+//        DisplayMed();
+        loadTable();
         ControlsButton();
     }
+
+    //  *********  DISPLAY MEDECINS *********
+    public void loadTable() {
+        MedecinDAO dao = new MedecinDAO(HibernateUtil.getSessionFactory());
+        ResultSet rs = dao.getMedecinsAsResultSet();
+        Table_Med.setModel(DbUtils.resultSetToTableModel(rs));
+    }
+    //  *********  ENDING MEDECINS *********
 
 //  *********  RECUPERATION MEDECINS *********
     public void ControlsButton() {
@@ -42,30 +43,17 @@ public final class form_2 extends javax.swing.JPanel {
 //  *********  ENDING MEDECINS *********
 
 //  *********  RECUPERATION MEDECINS *********
-    public void Recuperation() {
-        try {
-            int row = Table_Med.getSelectedRow();
-            if (row != -1) { // Vérifier si une ligne est sélectionnée
-                form_2.dataProject = (Table_Med.getModel().getValueAt(row, 0).toString());
-                // Reste du code de récupération des données
-                String request = "SELECT * FROM medecins WHERE codemed='" + dataProject + "' ";
-                prepare = connex.prepareStatement(request);
-                resul = prepare.executeQuery();
+        private void tableRowClicked(java.awt.event.MouseEvent evt) {
+        int selectedRow = Table_Med.getSelectedRow(); // Récupérer l'index de la ligne sélectionnée
 
-                if (resul.next()) {
-                    String R1 = resul.getString("codemed");
-                    System.out.println(R1);
-                    String R2 = resul.getString("nom_med");
-                    System.out.println(R2);
-                    String R3 = resul.getString("prenom_med");
-                    System.out.println(R3);
-                    String R4 = resul.getString("grade_med");
-                    System.out.println(R4);
-                }
-            }
+        if (selectedRow >= 0) {
+            form_2.dataProject = (Table_Med.getModel().getValueAt(selectedRow, 0).toString());
+            String codeMed = Table_Med.getValueAt(selectedRow, 0).toString();  // Récupère l'ID (colonne 0)
+            String nom = Table_Med.getValueAt(selectedRow, 1).toString();      // Colonne 1 (Nom)
+            String prenom = Table_Med.getValueAt(selectedRow, 2).toString();   // Colonne 2 (Prénom)
+            String grade = Table_Med.getValueAt(selectedRow, 3).toString();    // Colonne 3 (Grade)
+            System.out.println("Code: " + codeMed + ", Nom: " + nom + ", Prénom: " + prenom + ", Grade: " + grade);
 
-        } catch (SQLException e) {
-            System.out.println(e);
         }
     }
 //  *********  ENDING MEDECINS *********
@@ -73,19 +61,6 @@ public final class form_2 extends javax.swing.JPanel {
 //  *********  RECUPERATION MEDECINS *********
     public String GetTableResult() {
         return dataProject;
-    }
-//  *********  ENDING MEDECINS *********
-
-//  *********  DISPLAY MEDECINS *********
-    public final void DisplayMed() {
-        try {
-            String request = "SELECT codemed AS \"CODE\",nom_med AS \"NOM\",prenom_med AS \"PRENOM\",grade_med AS \"GRADE\" FROM medecins ORDER BY codemed ASC";
-            prepare = connex.prepareStatement(request);
-            resul = prepare.executeQuery();
-            Table_Med.setModel(DbUtils.resultSetToTableModel(resul));
-        } catch (SQLException ex) {
-            Logger.getLogger(page.class.getName()).log(Level.SEVERE, null, ex);
-        }
     }
 //  *********  ENDING MEDECINS *********
 
@@ -200,23 +175,24 @@ public final class form_2 extends javax.swing.JPanel {
 
 //  *********  CLICK TABLE MEDECINS *********
     private void Table_MedMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Table_MedMouseClicked
-        Recuperation();
+        tableRowClicked(evt);
     }//GEN-LAST:event_Table_MedMouseClicked
 //  *********  ENDING MEDECINS *********
-    
+
 //  *********  BUTTON ACTIVE MEDECINS *********
     private void Table_MedMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Table_MedMouseReleased
         UpdateMed.setEnabled(true);
         delete_Med.setEnabled(true);
     }//GEN-LAST:event_Table_MedMouseReleased
 //  *********  ENDING MEDECINS *********
-    
+
 //  *********  TSY IZY TOY MEDECINS *********
     private void Table_MedKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Table_MedKeyReleased
         UpdateMed.setEnabled(true);
+        delete_Med.setEnabled(true);
     }//GEN-LAST:event_Table_MedKeyReleased
 //  *********  ENDING MEDECINS *********
-    
+
 //  *********  ADD MEDECINS *********
     private void addActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addActionPerformed
         add addModal = new add();
@@ -225,13 +201,14 @@ public final class form_2 extends javax.swing.JPanel {
             @Override
             public void windowClosed(java.awt.event.WindowEvent e) {
                 if (addModal.isInstant()) {
-                    DisplayMed();
+//                    DisplayMed();
+                    loadTable();
                 }
             }
         });
     }//GEN-LAST:event_addActionPerformed
 //  *********  ENDING MEDECINS *********
-    
+
 //  *********  UPDATE MEDECINS *********
     private void UpdateMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateMedActionPerformed
         update Update_Med = new update();
@@ -240,14 +217,15 @@ public final class form_2 extends javax.swing.JPanel {
             @Override
             public void windowClosed(java.awt.event.WindowEvent e) {
                 if (Update_Med.isInstant()) {
-                    DisplayMed();
+//                    DisplayMed();
+                    loadTable();
                     ControlsButton();
                 }
             }
         });
     }//GEN-LAST:event_UpdateMedActionPerformed
 //  *********  ENDING MEDECINS *********
-    
+
 //  *********  DELETE MEDECINS *********
     private void delete_MedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_delete_MedActionPerformed
         Delete delete_Med = new Delete();
@@ -256,14 +234,15 @@ public final class form_2 extends javax.swing.JPanel {
             @Override
             public void windowClosed(java.awt.event.WindowEvent e) {
                 if (delete_Med.isInstant()) {
-                    DisplayMed();
+//                    DisplayMed();
+                    loadTable();
                     ControlsButton();
                 }
             }
         });
     }//GEN-LAST:event_delete_MedActionPerformed
 //  *********  ENDING MEDECINS *********
-    
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private components.Table.Table Table_Med;
@@ -273,4 +252,52 @@ public final class form_2 extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
+
+
+    
+    
+    //  *********  DISPLAY MEDECINS *********
+//    public final void DisplayMed() {
+//        try {
+//            String request = "SELECT codemed AS \"CODE\",nom_med AS \"NOM\",prenom_med AS \"PRENOM\",grade_med AS \"GRADE\" FROM medecins ORDER BY codemed ASC";
+//            prepare = connex.prepareStatement(request);
+//            resul = prepare.executeQuery();
+//            Table_Med.setModel(DbUtils.resultSetToTableModel(resul));
+//        } catch (SQLException ex) {
+//            Logger.getLogger(page.class.getName()).log(Level.SEVERE, null, ex);
+//        }
+//    }
+//  *********  ENDING MEDECINS *********
+    
+    
+    
+    
+    
+    //    public void Recuperation() {
+//        try {
+//            int row = Table_Med.getSelectedRow();
+//            if (row != -1) { // Vérifier si une ligne est sélectionnée
+//                form_2.dataProject = (Table_Med.getModel().getValueAt(row, 0).toString());
+//                // Reste du code de récupération des données
+//                String request = "SELECT * FROM medecins WHERE codemed='" + dataProject + "' ";
+//                prepare = connex.prepareStatement(request);
+//                resul = prepare.executeQuery();
+//
+//                if (resul.next()) {
+//                    String R1 = resul.getString("codemed");
+//                    System.out.println(R1);
+//                    String R2 = resul.getString("nom_med");
+//                    System.out.println(R2);
+//                    String R3 = resul.getString("prenom_med");
+//                    System.out.println(R3);
+//                    String R4 = resul.getString("grade_med");
+//                    System.out.println(R4);
+//                }
+//            }
+//
+//        } catch (SQLException e) {
+//            System.out.println(e);
+//        }
+//    }
+    
 }

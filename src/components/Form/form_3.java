@@ -1,8 +1,10 @@
 package components.Form;
 
-import components.Patient.DeletePat;
-import components.Patient.UpdatePat;
-import components.Patient.Add;
+import com.centremedical.dao.PatientDAO;
+import com.centremedical.util.HibernateUtil;
+import com.modal.patient.DeletePat;
+import com.modal.patient.UpdatePat;
+import com.modal.patient.Add;
 import static connexionDB.connexion.connex;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -19,11 +21,7 @@ public final class form_3 extends javax.swing.JPanel {
     public static ResultSet resul = null;
     public static PreparedStatement prepare = null;
 
-    static String dataProject;
     static String dataProjectPat;
-    static String dataProjectVisite;
-    static String dataProjectVisite_2;
-    static String dataProjectVisite_3;
 
     public form_3() {
         initComponents();
@@ -33,32 +31,18 @@ public final class form_3 extends javax.swing.JPanel {
     }
 
 //  *********  RECUPERATION PATIENTS *********
-    public void RecuperationPat() {
-        try {
-            int row = Table_Pat.getSelectedRow();
-            if (row != -1) { // Vérifier si une ligne est sélectionnée
-                form_3.dataProjectPat = (Table_Pat.getModel().getValueAt(row, 0).toString());
-                // Reste du code de récupération des données
-                String request = "SELECT * FROM patients WHERE codepat='" + dataProjectPat + "' ";
-                prepare = connex.prepareStatement(request);
-                resul = prepare.executeQuery();
+    private void tablePatientsRowClicked(java.awt.event.MouseEvent evt) {
+        int selectedRow = Table_Pat.getSelectedRow(); // Récupérer l'index de la ligne sélectionnée
 
-                if (resul.next()) {
-                    String R1 = resul.getString("codepat");
-                    System.out.println(R1);
-                    String R2 = resul.getString("nom_pat");
-                    System.out.println(R2);
-                    String R3 = resul.getString("prenom_pat");
-                    System.out.println(R3);
-                    String R4 = resul.getString("sexe_pat");
-                    System.out.println(R4);
-                    String R5 = resul.getString("adresse_pat");
-                    System.out.println(R5);
-                }
-            }
+        if (selectedRow >= 0) {
+            form_3.dataProjectPat = (Table_Pat.getModel().getValueAt(selectedRow, 0).toString());
+            String codePat = Table_Pat.getValueAt(selectedRow, 0).toString();  // Récupère l'ID (colonne 0)
+            String nom = Table_Pat.getValueAt(selectedRow, 1).toString();      // Colonne 1 (Nom)
+            String prenom = Table_Pat.getValueAt(selectedRow, 2).toString();   // Colonne 2 (Prénom)
+            String sex = Table_Pat.getValueAt(selectedRow, 3).toString();    // Colonne 3 (Grade)
+            String adress = Table_Pat.getValueAt(selectedRow, 3).toString();    // Colonne 3 (Grade)
 
-        } catch (SQLException e) {
-            System.out.println(e);
+            System.out.println("Code: " + codePat + ", Nom: " + nom + ", Prénom: " + prenom + ", Sex: " + sex + ", Adresse: " + adress);;
         }
     }
 //  *********  ENDING PATIENT *********
@@ -77,15 +61,25 @@ public final class form_3 extends javax.swing.JPanel {
 //  *********  ENDING MEDECINS *********
 
 //  *********  DISPLAY PATIENTS *********
-    public final void DisplayPat() {
-        try {
-            String request = "SELECT codepat AS \"CODE\",nom_pat AS \"NOM\",prenom_pat AS \"PRENOM\",sexe_pat AS \"SEX\",adresse_pat AS \"ADRESSE\" FROM patients ORDER BY codepat ASC";
-            prepare = connex.prepareStatement(request);
-            resul = prepare.executeQuery();
-            Table_Pat.setModel(DbUtils.resultSetToTableModel(resul));
-        } catch (SQLException ex) {
-            Logger.getLogger(page.class.getName()).log(Level.SEVERE, null, ex);
+    public void DisplayPat() {
+        PatientDAO dao = new PatientDAO(HibernateUtil.getSessionFactory());
+        ResultSet rs = dao.getPatientsAsResultSet();
+        Table_Pat.setModel(DbUtils.resultSetToTableModel(rs));
+    }
+//  *********  ENDING MEDECINS *********
+
+//  *********  SEARCHING DISPLAY PATIENTS *********
+    private void filterPatients(String searchText) {
+        PatientDAO dao = new PatientDAO(HibernateUtil.getSessionFactory());
+        ResultSet rs;
+
+        if (searchText.isEmpty()) {
+            rs = dao.getPatientsAsResultSet(); // Charger tous les patients si le champ est vide
+        } else {
+            rs = dao.searchPatientsAsResultSet(searchText);
         }
+
+        Table_Pat.setModel(DbUtils.resultSetToTableModel(rs));
     }
 //  *********  ENDING MEDECINS *********
 
@@ -209,7 +203,7 @@ public final class form_3 extends javax.swing.JPanel {
 
 //  *********  CLICK TABLE PATIENTS *********
     private void Table_PatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Table_PatMouseClicked
-        RecuperationPat();
+        tablePatientsRowClicked(evt);
     }//GEN-LAST:event_Table_PatMouseClicked
 //  *********  ENDING PATIENTS *********
 
@@ -219,7 +213,7 @@ public final class form_3 extends javax.swing.JPanel {
         DeletePat.setEnabled(true);
     }//GEN-LAST:event_Table_PatMouseReleased
 //  *********  ENDING PATIENTS *********
-    
+
 //  *********  ADD PATIENT *********
     private void AddPatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddPatActionPerformed
         Add add_pat = new Add();
@@ -234,7 +228,7 @@ public final class form_3 extends javax.swing.JPanel {
         });
     }//GEN-LAST:event_AddPatActionPerformed
 //  *********  ENDING PATIENTS *********
- 
+
 //  *********  UPDATE PATIENTS *********    
     private void UpdatePatbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdatePatbtnActionPerformed
         UpdatePat updatePat = new UpdatePat();
@@ -266,23 +260,11 @@ public final class form_3 extends javax.swing.JPanel {
         });
     }//GEN-LAST:event_DeletePatActionPerformed
 //  *********  ENDING PATIENTS *********
-    
- //  *********  SEARCH PATIENTS *********   
+
+//  *********  SEARCH PATIENTS *********   
     private void searchPatKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_searchPatKeyReleased
-        try {
-            String search = searchPat.getText().trim().toLowerCase();
-            System.out.println(search);
-            String request = "SELECT codepat AS \"CODE\", nom_pat AS \"NOM\", prenom_pat AS \"PRENOM\", sexe_pat AS \"SEX\", adresse_pat AS \"ADRESSE\" "
-                    + "FROM patients "
-                    + "WHERE CAST(codepat AS VARCHAR) LIKE ? OR LOWER(nom_pat) LIKE ?";
-            prepare = connex.prepareStatement(request);
-            prepare.setString(1, "%" + search + "%");
-            prepare.setString(2, "%" + search + "%");
-            resul = prepare.executeQuery();
-            Table_Pat.setModel(DbUtils.resultSetToTableModel(resul));
-        } catch (SQLException ex) {
-            Logger.getLogger(page.class.getName()).log(Level.SEVERE, null, ex);
-        }
+        String searchText = searchPat.getText();
+        filterPatients(searchText);
     }//GEN-LAST:event_searchPatKeyReleased
 //  *********  ENDING PATIENTS *********
 
@@ -295,4 +277,59 @@ public final class form_3 extends javax.swing.JPanel {
     private javax.swing.JScrollPane jScrollPane2;
     private components.controls_2.TextField searchPat;
     // End of variables declaration//GEN-END:variables
+
+    //  *********  DISPLAY PATIENTS *********
+//    public final void DisplayPat() {
+//        try {
+//            String request = "SELECT codepat AS \"CODE\",nom_pat AS \"NOM\",prenom_pat AS \"PRENOM\",sexe_pat AS \"SEX\",adresse_pat AS \"ADRESSE\" FROM patients ORDER BY codepat ASC";
+//            prepare = connex.prepareStatement(request);
+//            resul = prepare.executeQuery();
+//            Table_Pat.setModel(DbUtils.resultSetToTableModel(resul));
+//        } catch (SQLException ex) {
+//            Logger.getLogger(page.class.getName()).log(Level.SEVERE, null, ex);
+//        }
+//    }
+//        public void RecuperationPat() {
+//        try {
+//            int row = Table_Pat.getSelectedRow();
+//            if (row != -1) { // Vérifier si une ligne est sélectionnée
+//                form_3.dataProjectPat = (Table_Pat.getModel().getValueAt(row, 0).toString());
+//                // Reste du code de récupération des données
+//                String request = "SELECT * FROM patients WHERE codepat='" + dataProjectPat + "' ";
+//                prepare = connex.prepareStatement(request);
+//                resul = prepare.executeQuery();
+//
+//                if (resul.next()) {
+//                    String R1 = resul.getString("codepat");
+//                    System.out.println(R1);
+//                    String R2 = resul.getString("nom_pat");
+//                    System.out.println(R2);
+//                    String R3 = resul.getString("prenom_pat");
+//                    System.out.println(R3);
+//                    String R4 = resul.getString("sexe_pat");
+//                    System.out.println(R4);
+//                    String R5 = resul.getString("adresse_pat");
+//                    System.out.println(R5);
+//                }
+//            }
+//
+//        } catch (SQLException e) {
+//            System.out.println(e);
+//        }
+//    }
+//    
+    //        try {
+//            String search = searchPat.getText().trim().toLowerCase();
+//            System.out.println(search);
+//            String request = "SELECT codepat AS \"CODE\", nom_pat AS \"NOM\", prenom_pat AS \"PRENOM\", sexe_pat AS \"SEX\", adresse_pat AS \"ADRESSE\" "
+//                    + "FROM patients "
+//                    + "WHERE CAST(codepat AS VARCHAR) LIKE ? OR LOWER(nom_pat) LIKE ?";
+//            prepare = connex.prepareStatement(request);
+//            prepare.setString(1, "%" + search + "%");
+//            prepare.setString(2, "%" + search + "%");
+//            resul = prepare.executeQuery();
+//            Table_Pat.setModel(DbUtils.resultSetToTableModel(resul));
+//        } catch (SQLException ex) {
+//            Logger.getLogger(page.class.getName()).log(Level.SEVERE, null, ex);
+//        }
 }
