@@ -15,7 +15,8 @@ public class Table extends JTable {
     public Table() {
         setShowHorizontalLines(true);
         setGridColor(new Color(230, 230, 230));
-        setRowHeight(40);
+//        setRowHeight(40);
+        setRowHeight(45);
         getTableHeader().setReorderingAllowed(false);
         getTableHeader().setDefaultRenderer(new DefaultTableCellRenderer() {
             @Override
@@ -31,7 +32,10 @@ public class Table extends JTable {
                 com.setBackground(Color.WHITE);
                 setBorder(noFocusBorder);
                 if (selected) {
-                    com.setForeground(SystemColors.MAIN_COLOR_1);
+//                    com.setForeground(SystemColors.MAIN_COLOR_2);
+//                    com.setBackground(SystemColors.MAIN_COLOR_3);
+                    com.setForeground(new Color(255, 255, 255));
+                    com.setBackground(new Color(166, 114, 166)); // Change la couleur d'arrière-plan en rouge
                 } else {
                     com.setForeground(new Color(102, 102, 102));
                 }

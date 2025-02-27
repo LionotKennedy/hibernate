@@ -90,7 +90,7 @@ public class VisiterDAO {
         try {
             Connection con = DriverManager.getConnection("jdbc:postgresql://localhost:5432/centre_medical", "postgres", "lionot"); // Adapter les identifiants
             Statement stmt = con.createStatement();
-            rs = stmt.executeQuery("SELECT id, codemed, codepat, date FROM visiter"); // Adapter au nom de la table
+            rs = stmt.executeQuery("SELECT id AS \"CODE  VISITES\", codemed AS \"CODE  MEDECINS\", codepat AS \"CODE  PATIENTS\", date AS \"DATE\" FROM visiter"); // Adapter au nom de la table
         } catch (Exception e) {
             e.printStackTrace();
         }

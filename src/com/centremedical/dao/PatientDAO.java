@@ -100,7 +100,7 @@ public class PatientDAO {
         try {
             Connection con = DriverManager.getConnection("jdbc:postgresql://localhost:5432/centre_medical", "postgres", "lionot"); // Adapter les identifiants
             Statement stmt = con.createStatement();
-            rs = stmt.executeQuery("SELECT codepat, nom, prenom, sexe, adresse FROM patient"); // Adapter au nom de la table
+            rs = stmt.executeQuery("SELECT codepat AS \"CODE  PATIENTS\", nom AS \"NOM\", prenom AS \"PRENOM\", sexe AS \"SEXE\", adresse AS \"ADRESSE\" FROM patient"); // Adapter au nom de la table
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -111,7 +111,7 @@ public class PatientDAO {
         ResultSet rs = null;
         try {
             Connection con = DriverManager.getConnection("jdbc:postgresql://localhost:5432/centre_medical", "postgres", "lionot");
-            PreparedStatement pstmt = con.prepareStatement("SELECT codepat, nom, prenom, sexe, adresse FROM patient WHERE CAST(codepat AS VARCHAR) LIKE ? OR nom LIKE ?");
+            PreparedStatement pstmt = con.prepareStatement("SELECT codepat AS \"CODE  PATIENTS\", nom AS \"NOM\", prenom AS \"PRENOM\", sexe AS \"SEXE\", adresse AS \"ADRESSE\" FROM patient WHERE CAST(codepat AS VARCHAR) LIKE ? OR nom LIKE ?");
             pstmt.setString(1, "%" + search + "%");
             pstmt.setString(2, "%" + search + "%");
             rs = pstmt.executeQuery();

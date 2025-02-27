@@ -33,6 +33,7 @@ public class Add extends javax.swing.JFrame {
 
         GroupRadioSex = new javax.swing.ButtonGroup();
         contenairePat = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
         nom_Pat = new components.controls_2.TextField();
         prenom_Pat = new components.controls_2.TextField();
         adress_Pat = new components.controls_2.TextField();
@@ -43,12 +44,20 @@ public class Add extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("Ajout patient");
+
         nom_Pat.setLabelText("Nom");
+        nom_Pat.setLineColor(new java.awt.Color(153, 0, 153));
 
         prenom_Pat.setLabelText("Prénom");
+        prenom_Pat.setLineColor(new java.awt.Color(153, 0, 153));
 
         adress_Pat.setLabelText("Adresse");
+        adress_Pat.setLineColor(new java.awt.Color(153, 0, 153));
 
+        home_Radio.setBackground(new java.awt.Color(153, 0, 153));
         GroupRadioSex.add(home_Radio);
         home_Radio.setText("Masculin");
         home_Radio.addActionListener(new java.awt.event.ActionListener() {
@@ -57,6 +66,7 @@ public class Add extends javax.swing.JFrame {
             }
         });
 
+        femme_radio.setBackground(new java.awt.Color(153, 0, 153));
         GroupRadioSex.add(femme_radio);
         femme_radio.setText("Féminin");
         femme_radio.addActionListener(new java.awt.event.ActionListener() {
@@ -65,16 +75,17 @@ public class Add extends javax.swing.JFrame {
             }
         });
 
-        annuler_Patbtn.setBackground(new java.awt.Color(153, 153, 153));
-        annuler_Patbtn.setText("Cancel");
+        annuler_Patbtn.setBackground(new java.awt.Color(153, 0, 153));
+        annuler_Patbtn.setText("Annuler");
         annuler_Patbtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 annuler_PatbtnActionPerformed(evt);
             }
         });
 
-        add_Patbtn.setBackground(new java.awt.Color(0, 153, 204));
-        add_Patbtn.setText("Add");
+        add_Patbtn.setBackground(new java.awt.Color(153, 0, 153));
+        add_Patbtn.setForeground(new java.awt.Color(255, 255, 255));
+        add_Patbtn.setText("Enregistrer");
         add_Patbtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 add_PatbtnActionPerformed(evt);
@@ -85,41 +96,40 @@ public class Add extends javax.swing.JFrame {
         contenairePat.setLayout(contenairePatLayout);
         contenairePatLayout.setHorizontalGroup(
             contenairePatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(contenairePatLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(contenairePatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(nom_Pat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(prenom_Pat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(adress_Pat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(nom_Pat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(contenairePatLayout.createSequentialGroup()
+                        .addGap(11, 11, 11)
+                        .addComponent(home_Radio, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 104, Short.MAX_VALUE)
+                        .addComponent(femme_radio, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, contenairePatLayout.createSequentialGroup()
-                        .addGroup(contenairePatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(contenairePatLayout.createSequentialGroup()
-                                .addGap(0, 0, Short.MAX_VALUE)
-                                .addComponent(annuler_Patbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(35, 35, 35)
-                                .addComponent(add_Patbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(contenairePatLayout.createSequentialGroup()
-                                .addGap(28, 28, 28)
-                                .addComponent(home_Radio, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 81, Short.MAX_VALUE)
-                                .addComponent(femme_radio, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(6, 6, 6)))
+                        .addComponent(annuler_Patbtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(add_Patbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         contenairePatLayout.setVerticalGroup(
             contenairePatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(contenairePatLayout.createSequentialGroup()
-                .addGap(37, 37, 37)
+                .addContainerGap()
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(24, 24, 24)
                 .addComponent(nom_Pat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(prenom_Pat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(adress_Pat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(adress_Pat, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(36, 36, 36)
                 .addGroup(contenairePatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(femme_radio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(home_Radio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 81, Short.MAX_VALUE)
+                    .addComponent(home_Radio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(femme_radio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 87, Short.MAX_VALUE)
                 .addGroup(contenairePatLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(annuler_Patbtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(add_Patbtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -139,8 +149,8 @@ public class Add extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(contenairePat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(contenairePat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(28, Short.MAX_VALUE))
         );
 
         pack();
@@ -169,16 +179,37 @@ public class Add extends javax.swing.JFrame {
 
 //  *********  COMF PATIENTS *********
     private void add_PatbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_add_PatbtnActionPerformed
-        Patient pat = new Patient();
-        pat.setNom(nom_Pat.getText());
-        pat.setPrenom(prenom_Pat.getText());
-        pat.setSexe(sex);
-        pat.setAdresse(adress_Pat.getText());
-        PatientDAO controller = new PatientDAO(HibernateUtil.getSessionFactory());
-        controller.save(pat);
-        instant = true;
-        this.dispose();;
-        JOptionPane.showMessageDialog(this, "Mandeha");
+
+        String nom = nom_Pat.getText();
+        String prenom = prenom_Pat.getText();
+        String grade = adress_Pat.getText();
+
+        if (nom.isEmpty()) {
+            nom_Pat.setHelperText("Veuillez remplir le champ nom.");
+            nom_Pat.grabFocus();
+//             email.setBackground(Color.PINK);
+        } else if (prenom.isEmpty()) {
+            prenom_Pat.setHelperText("Veuillez remplir le champ prénom.");
+            prenom_Pat.grabFocus();
+        } else if (grade.isEmpty()) {
+            adress_Pat.setHelperText("Veuillez remplir le champ adresse.");
+            adress_Pat.grabFocus();
+        } else {
+            Patient pat = new Patient();
+            pat.setNom(nom_Pat.getText());
+            pat.setPrenom(prenom_Pat.getText());
+            pat.setSexe(sex);
+            pat.setAdresse(adress_Pat.getText());
+            PatientDAO controller = new PatientDAO(HibernateUtil.getSessionFactory());
+            controller.save(pat);
+            this.hide();
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Patient ont été ajouté avec succès.",
+                    "Success",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            instant = true;
+            this.dispose();
+        }
     }//GEN-LAST:event_add_PatbtnActionPerformed
 //  *********  ENDING PATIENT *********
 
@@ -199,12 +230,10 @@ public class Add extends javax.swing.JFrame {
     private javax.swing.JPanel contenairePat;
     private components.radio.RadioButtonCustom femme_radio;
     private components.radio.RadioButtonCustom home_Radio;
+    private javax.swing.JLabel jLabel1;
     private components.controls_2.TextField nom_Pat;
     private components.controls_2.TextField prenom_Pat;
     // End of variables declaration//GEN-END:variables
-
-  
-    
 
 //        try {
 ////            System.out.println(nom_Pat.getText());
@@ -225,6 +254,4 @@ public class Add extends javax.swing.JFrame {
 //        } catch (SQLException ex) {
 //            Logger.getLogger(Add.class.getName()).log(Level.SEVERE, null, ex);
 //        }
-
-
 }

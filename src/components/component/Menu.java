@@ -27,17 +27,17 @@ public class Menu extends javax.swing.JPanel {
 
     public void initMenu(EventMenu event) {
         this.event = event;
-        addMenu(new ImageIcon(getClass().getResource("/components/icon/1.png")), "Dashboard", 0);
-        addMenu(new ImageIcon(getClass().getResource("/components/icon/2.png")), "Application", 1);
-        addMenu(new ImageIcon(getClass().getResource("/components/icon/3.png")), "Staff", 2);
-        addMenu(new ImageIcon(getClass().getResource("/components/icon/4.png")), "Report", 3);
+        addMenu(new ImageIcon(getClass().getResource("/components/icon/1.png")), "Tableau de bord", 0);
+        addMenu(new ImageIcon(getClass().getResource("/components/icon/2.png")), "Medecin", 1);
+        addMenu(new ImageIcon(getClass().getResource("/components/icon/3.png")), "Patient", 2);
+        addMenu(new ImageIcon(getClass().getResource("/components/icon/4.png")), "Visite", 3);
         
 //        addMenu(new ImageIcon(getClass().getResource("/com/raven/icon/5.png")), "Note", 4);
 //        addMenu(new ImageIcon(getClass().getResource("/com/raven/icon/6.png")), "Export", 5);
 //        addMenu(new ImageIcon(getClass().getResource("/com/raven/icon/7.png")), "Import", 6);
 //        addMenu(new ImageIcon(getClass().getResource("/com/raven/icon/8.png")), "Setting", 7);
         addEmpty();
-        addMenu(new ImageIcon(getClass().getResource("/components/icon/logout.png")), "Logout", 4);
+        addMenu(new ImageIcon(getClass().getResource("/components/icon/logout.png")), "Sortie", 4);
     }
 
     private void addEmpty() {
@@ -92,12 +92,13 @@ public class Menu extends javax.swing.JPanel {
             .addGap(0, 94, Short.MAX_VALUE)
         );
 
-        roundPanel2.setBackground(new java.awt.Color(51, 51, 51));
+        roundPanel2.setBackground(new java.awt.Color(0, 0, 255));
 
         jScrollPane1.setBorder(null);
         jScrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 
         panelMenu.setBackground(new java.awt.Color(51, 51, 51));
+        panelMenu.setRequestFocusEnabled(false);
 
         javax.swing.GroupLayout panelMenuLayout = new javax.swing.GroupLayout(panelMenu);
         panelMenu.setLayout(panelMenuLayout);
@@ -122,7 +123,8 @@ public class Menu extends javax.swing.JPanel {
             roundPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(roundPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 562, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);

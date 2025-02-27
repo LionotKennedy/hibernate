@@ -5,6 +5,7 @@ import com.centremedical.model.User;
 import com.centremedical.util.HibernateUtil;
 import connexionDB.connexion;
 import java.awt.Color;
+import java.awt.HeadlessException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -19,7 +20,7 @@ public final class main extends javax.swing.JFrame {
     public static ResultSet resul = null;
     public static PreparedStatement prepare = null;
 
-    private UserDAO userDAO;
+    private final UserDAO userDAO;
 
 //    Graphics grphcs;
     public main() {
@@ -136,54 +137,51 @@ public final class main extends javax.swing.JFrame {
         page pagex = new page();
         pagex.setVisible(true);
         this.setVisible(false);
-//                
-//        // Get input values
+                
+        // Get input values
 //        String email = emailVar.getText().trim();
 //        String password = new String(passwordVar.getPassword());
 //
 //        // Basic validation
-//        if (email.isEmpty() || password.isEmpty()) {
-//            JOptionPane.showMessageDialog(this,
-//                    "Please enter both email and password",
-//                    "Validation Error",
-//                    JOptionPane.ERROR_MESSAGE);
-//            return;
-//        }
+//        if (email.isEmpty()) {
+//            emailVar.setHelperText("Veuillez remplir le champ email.");
+//            emailVar.grabFocus();
+////             email.setBackground(Color.PINK);
+//        } else if (password.isEmpty()) {
+//            passwordVar.setHelperText("Veuillez remplir le champ mot de passe.");
+//            passwordVar.grabFocus();
+//        } else {
 //
-//        try {
-//            // Attempt authentication
-//            User user = userDAO.authenticate(email, password);
+//            try {
+//                // Attempt authentication
+//                User user = userDAO.authenticate(email, password);
 //
-//            if (user != null) {
-//                // Login successful
+//                if (user != null) {
+//                    // Login successful
+//                    JOptionPane.showMessageDialog(this,
+//                            "Login successful!\nWelcome " + user.getPrenom() + " " + user.getNom(),
+//                            "Success",
+//                            JOptionPane.INFORMATION_MESSAGE);
+//                    page pagex = new page();
+//                    pagex.setVisible(true);
+//                    this.setVisible(false);
+//
+//                } else {
+//                    // Login failed
+//                    JOptionPane.showMessageDialog(this,
+//                            "Invalid email or password",
+//                            "Login Failed",
+//                            JOptionPane.ERROR_MESSAGE);
+//
+//                    // Clear password field
+//                    passwordVar.setText("");
+//                }
+//            } catch (HeadlessException e) {
 //                JOptionPane.showMessageDialog(this,
-//                        "Login successful!\nWelcome " + user.getPrenom() + " " + user.getNom(),
-//                        "Success",
-//                        JOptionPane.INFORMATION_MESSAGE);
-//                page pagex = new page();
-//                pagex.setVisible(true);
-//                this.setVisible(false);
-//
-//                // Open main application window
-////                new main().setVisible(true);
-//                // Close login window
-////                this.dispose();
-//            } else {
-//                // Login failed
-//                JOptionPane.showMessageDialog(this,
-//                        "Invalid email or password",
-//                        "Login Failed",
+//                        "Error during login: " + e.getMessage(),
+//                        "System Error",
 //                        JOptionPane.ERROR_MESSAGE);
-//
-//                // Clear password field
-//                passwordVar.setText("");
 //            }
-//        } catch (Exception e) {
-//            JOptionPane.showMessageDialog(this,
-//                    "Error during login: " + e.getMessage(),
-//                    "System Error",
-//                    JOptionPane.ERROR_MESSAGE);
-//            e.printStackTrace();
 //        }
     }//GEN-LAST:event_ConnexionActionPerformed
 
@@ -245,5 +243,12 @@ public final class main extends javax.swing.JFrame {
 //            } catch (SQLException ex) {
 //                Logger.getLogger(main.class.getName()).log(Level.SEVERE, null, ex);
 //            }
+//        }
+    //        if (email.isEmpty() || password.isEmpty()) {
+//            JOptionPane.showMessageDialog(this,
+//                    "Please enter both email and password",
+//                    "Validation Error",
+//                    JOptionPane.ERROR_MESSAGE);
+//            return;
 //        }
 }

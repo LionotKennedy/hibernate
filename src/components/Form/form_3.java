@@ -96,6 +96,7 @@ public final class form_3 extends javax.swing.JPanel {
         searchPat = new components.controls_2.TextField();
 
         jPanel1.setBackground(new java.awt.Color(0, 204, 204));
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         Table_Pat.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -108,6 +109,7 @@ public final class form_3 extends javax.swing.JPanel {
                 "Code", "Nom", "Prénom", "Sex", "Adresse"
             }
         ));
+        Table_Pat.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         Table_Pat.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 Table_PatMouseClicked(evt);
@@ -118,70 +120,49 @@ public final class form_3 extends javax.swing.JPanel {
         });
         jScrollPane2.setViewportView(Table_Pat);
 
-        AddPat.setText("AddPat");
+        jPanel1.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 83, 1060, 520));
+
+        AddPat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/components/icon/add.png"))); // NOI18N
+        AddPat.setBorder(null);
+        AddPat.setContentAreaFilled(false);
+        AddPat.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         AddPat.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 AddPatActionPerformed(evt);
             }
         });
+        jPanel1.add(AddPat, new org.netbeans.lib.awtextra.AbsoluteConstraints(1030, 30, 40, 32));
 
-        UpdatePatbtn.setText("UpdatePat");
+        UpdatePatbtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/components/icon/edit.png"))); // NOI18N
+        UpdatePatbtn.setBorder(null);
+        UpdatePatbtn.setContentAreaFilled(false);
+        UpdatePatbtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         UpdatePatbtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 UpdatePatbtnActionPerformed(evt);
             }
         });
+        jPanel1.add(UpdatePatbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(980, 30, 40, 34));
 
-        DeletePat.setText("DeletePat");
+        DeletePat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/components/icon/delete.png"))); // NOI18N
+        DeletePat.setBorder(null);
+        DeletePat.setContentAreaFilled(false);
+        DeletePat.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DeletePat.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 DeletePatActionPerformed(evt);
             }
         });
+        jPanel1.add(DeletePat, new org.netbeans.lib.awtextra.AbsoluteConstraints(930, 30, 40, 34));
 
         searchPat.setLabelText("Recherche");
+        searchPat.setLineColor(new java.awt.Color(153, 0, 153));
         searchPat.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 searchPatKeyReleased(evt);
             }
         });
-
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 694, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(searchPat, javax.swing.GroupLayout.PREFERRED_SIZE, 694, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addGap(7, 7, 7)
-                        .addComponent(AddPat, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(51, 51, 51)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(UpdatePatbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(DeletePat, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(42, Short.MAX_VALUE))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(25, 25, 25)
-                .addComponent(searchPat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(21, 21, 21)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(AddPat, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(54, 54, 54)
-                        .addComponent(UpdatePatbtn, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(45, 45, 45)
-                        .addComponent(DeletePat, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 326, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(143, Short.MAX_VALUE))
-        );
+        jPanel1.add(searchPat, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 540, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);

@@ -30,10 +30,6 @@ public final class Delete extends javax.swing.JFrame {
         loadMedecinData();
         instant = false;
 
-//        this.setLocationRelativeTo(null);
-//        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-//        con = connexionDB.connexion.connex;
-//       RecuperationData();
     }
 
     public void RecuperationData() {
@@ -70,6 +66,8 @@ public final class Delete extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        Contenaire.setBackground(new java.awt.Color(153, 153, 153));
+
         annulerSup.setBackground(new java.awt.Color(102, 102, 102));
         annulerSup.setText("Cancel");
         annulerSup.addActionListener(new java.awt.event.ActionListener() {
@@ -79,6 +77,7 @@ public final class Delete extends javax.swing.JFrame {
         });
 
         Comf.setBackground(new java.awt.Color(204, 0, 0));
+        Comf.setForeground(new java.awt.Color(204, 0, 0));
         Comf.setText("OK");
         Comf.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -87,7 +86,7 @@ public final class Delete extends javax.swing.JFrame {
         });
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel1.setText("Are you sure to delete this data :");
+        jLabel1.setText(" Êtes-vous sûr de vouloir supprimer le ? :");
 
         dataSuppr.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
 
@@ -97,23 +96,23 @@ public final class Delete extends javax.swing.JFrame {
             ContenaireLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(ContenaireLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(annulerSup, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(Comf, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addComponent(annulerSup, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(Comf, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(23, 23, 23))
             .addGroup(ContenaireLayout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(30, 30, 30)
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(dataSuppr, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(22, Short.MAX_VALUE))
+                .addComponent(dataSuppr, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         ContenaireLayout.setVerticalGroup(
             ContenaireLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ContenaireLayout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addGroup(ContenaireLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(ContenaireLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(dataSuppr, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(ContenaireLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -159,8 +158,8 @@ public final class Delete extends javax.swing.JFrame {
                 // medecin.setNom(txtNom.getText());
                 medecin.setCodemed(Long.parseLong(jLabel1.getText())); // Correction ici
                 medecinDAO.delete(medecin);
-                JOptionPane.showMessageDialog(this, "Suppression à jour réussie !");
                 this.hide();
+                JOptionPane.showMessageDialog(this, "Suppression à jour réussie !", "Success", javax.swing.JOptionPane.INFORMATION_MESSAGE);
                 instant = true;
                 this.dispose();
             }
@@ -187,6 +186,10 @@ public final class Delete extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
 
+//        this.setLocationRelativeTo(null);
+//        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+//        con = connexionDB.connexion.connex;
+//       RecuperationData();
 //    public void RecuperationData() {
 //        try {
 //            form_2 information = new form_2();

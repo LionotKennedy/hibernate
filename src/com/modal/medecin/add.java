@@ -34,10 +34,12 @@ public class add extends javax.swing.JFrame {
         grade_Med = new components.controls_2.TextField();
         AddMed = new components.controls.Button();
         annuleMed = new components.controls.ButtonOutLine();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         nom_Med.setLabelText("Nom");
+        nom_Med.setLineColor(new java.awt.Color(153, 0, 153));
         nom_Med.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 nom_MedActionPerformed(evt);
@@ -45,24 +47,31 @@ public class add extends javax.swing.JFrame {
         });
 
         prenom_Med.setLabelText("Prénom");
+        prenom_Med.setLineColor(new java.awt.Color(153, 0, 153));
 
         grade_Med.setLabelText("Grade");
+        grade_Med.setLineColor(new java.awt.Color(153, 0, 153));
 
-        AddMed.setBackground(new java.awt.Color(0, 153, 255));
-        AddMed.setText("Ajouter");
+        AddMed.setBackground(new java.awt.Color(153, 0, 153));
+        AddMed.setForeground(new java.awt.Color(255, 255, 255));
+        AddMed.setText("Enregistrer");
         AddMed.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 AddMedActionPerformed(evt);
             }
         });
 
-        annuleMed.setBackground(new java.awt.Color(0, 153, 204));
+        annuleMed.setBackground(new java.awt.Color(153, 0, 153));
         annuleMed.setText("Annuler");
         annuleMed.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 annuleMedActionPerformed(evt);
             }
         });
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("Ajout medecin");
 
         javax.swing.GroupLayout containerLayout = new javax.swing.GroupLayout(container);
         container.setLayout(containerLayout);
@@ -72,27 +81,29 @@ public class add extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(containerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(nom_Med, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, containerLayout.createSequentialGroup()
-                        .addComponent(grade_Med, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(grade_Med, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(containerLayout.createSequentialGroup()
+                        .addGroup(containerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, containerLayout.createSequentialGroup()
+                                .addComponent(annuleMed, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(AddMed, javax.swing.GroupLayout.DEFAULT_SIZE, 145, Short.MAX_VALUE)))
                         .addContainerGap())
                     .addComponent(prenom_Med, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, containerLayout.createSequentialGroup()
-                .addGap(74, 74, 74)
-                .addComponent(annuleMed, javax.swing.GroupLayout.DEFAULT_SIZE, 111, Short.MAX_VALUE)
-                .addGap(18, 18, 18)
-                .addComponent(AddMed, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(19, 19, 19))
         );
         containerLayout.setVerticalGroup(
             containerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(containerLayout.createSequentialGroup()
-                .addGap(55, 55, 55)
+                .addGap(23, 23, 23)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addComponent(nom_Med, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(prenom_Med, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(32, 32, 32)
                 .addComponent(grade_Med, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 94, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 104, Short.MAX_VALUE)
                 .addGroup(containerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(AddMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(annuleMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -131,27 +142,35 @@ public class add extends javax.swing.JFrame {
 
 //  *********  COMF MEDECINS *********
     private void AddMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddMedActionPerformed
-//            System.out.println(nom_Med.getText());
-//            System.out.println(prenom_Med.getText());
-//            System.out.println(grade_Med.getText());
-//
-//            String request = "INSERT INTO medecins (nom_med,prenom_med,grade_med) VALUES (?,?,?)";
-//
-//            prepare = con.prepareStatement(request/*,Statement.RETURN_GENERATED_KEYS*/);
-//            prepare.setString(1, nom_Med.getText());
-//            prepare.setString(2, prenom_Med.getText());
-//            prepare.setString(3, grade_Med.getText());
-//            prepare.execute();
+        String nom = nom_Med.getText();
+        String prenom = prenom_Med.getText();
+        String grade = grade_Med.getText();
 
-        Medecin med = new Medecin();
-        med.setNom(nom_Med.getText());
-        med.setPrenom(prenom_Med.getText());
-        med.setGrade(grade_Med.getText());
-        MedecinDAO controller = new MedecinDAO(HibernateUtil.getSessionFactory());
-        controller.save(med);
-        this.hide();
-        instant = true;
-        this.dispose();
+        if (nom.isEmpty()) {
+            nom_Med.setHelperText("Veuillez remplir le champ nom.");
+            nom_Med.grabFocus();
+//             email.setBackground(Color.PINK);
+        } else if (prenom.isEmpty()) {
+            prenom_Med.setHelperText("Veuillez remplir le champ prénom.");
+            prenom_Med.grabFocus();
+        } else if (grade.isEmpty()) {
+            grade_Med.setHelperText("Veuillez remplir le champ grade.");
+            grade_Med.grabFocus();
+        } else {
+            Medecin med = new Medecin();
+            med.setNom(nom_Med.getText());
+            med.setPrenom(prenom_Med.getText());
+            med.setGrade(grade_Med.getText());
+            MedecinDAO controller = new MedecinDAO(HibernateUtil.getSessionFactory());
+            controller.save(med);
+            this.hide();
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Medecin ont été ajouté avec succès.",
+                    "Success",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            instant = true;
+            this.dispose();
+        }
     }//GEN-LAST:event_AddMedActionPerformed
 //  *********  ENDING MEDECINS *********
 
@@ -177,7 +196,20 @@ public class add extends javax.swing.JFrame {
     private components.controls.ButtonOutLine annuleMed;
     private javax.swing.JPanel container;
     private components.controls_2.TextField grade_Med;
+    private javax.swing.JLabel jLabel1;
     private components.controls_2.TextField nom_Med;
     private components.controls_2.TextField prenom_Med;
     // End of variables declaration//GEN-END:variables
+
+//            System.out.println(nom_Med.getText());
+//            System.out.println(prenom_Med.getText());
+//            System.out.println(grade_Med.getText());
+//
+//            String request = "INSERT INTO medecins (nom_med,prenom_med,grade_med) VALUES (?,?,?)";
+//
+//            prepare = con.prepareStatement(request/*,Statement.RETURN_GENERATED_KEYS*/);
+//            prepare.setString(1, nom_Med.getText());
+//            prepare.setString(2, prenom_Med.getText());
+//            prepare.setString(3, grade_Med.getText());
+//            prepare.execute();
 }
