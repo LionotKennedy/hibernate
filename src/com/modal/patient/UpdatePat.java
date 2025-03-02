@@ -80,24 +80,33 @@ public final class UpdatePat extends javax.swing.JFrame {
     private void initComponents() {
 
         Group_pat = new javax.swing.ButtonGroup();
-        container = new javax.swing.JPanel();
-        prenom_Pat = new components.controls_2.TextField();
-        adress_Pat = new components.controls_2.TextField();
-        UpdateMed = new components.controls.Button();
+        contenair = new components.panel.PanelShadow();
         annuleMed = new components.controls.ButtonOutLine();
-        nom_Pat = new components.controls_2.TextField();
-        mascu_Pat = new components.radio.RadioButtonCustom();
+        UpdateMed = new components.controls.Button();
         femin_Pat = new components.radio.RadioButtonCustom();
+        mascu_Pat = new components.radio.RadioButtonCustom();
+        adress_Pat = new components.controls_2.TextField();
+        prenom_Pat = new components.controls_2.TextField();
+        nom_Pat = new components.controls_2.TextField();
         code_Pat = new components.controls_2.TextField();
         jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setUndecorated(true);
 
-        prenom_Pat.setLabelText("Prénom");
-        prenom_Pat.setLineColor(new java.awt.Color(153, 0, 153));
+        contenair.setShadowOpacity(1.0F);
+        contenair.setShadowSize(3);
+        contenair.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        adress_Pat.setLabelText("Adresse");
-        adress_Pat.setLineColor(new java.awt.Color(153, 0, 153));
+        annuleMed.setBackground(new java.awt.Color(153, 0, 153));
+        annuleMed.setText("Annuler");
+        annuleMed.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                annuleMedActionPerformed(evt);
+            }
+        });
+        contenair.add(annuleMed, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 450, 136, -1));
 
         UpdateMed.setBackground(new java.awt.Color(153, 0, 153));
         UpdateMed.setForeground(new java.awt.Color(255, 255, 255));
@@ -107,26 +116,7 @@ public final class UpdatePat extends javax.swing.JFrame {
                 UpdateMedActionPerformed(evt);
             }
         });
-
-        annuleMed.setBackground(new java.awt.Color(153, 0, 153));
-        annuleMed.setText("Annuler");
-        annuleMed.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                annuleMedActionPerformed(evt);
-            }
-        });
-
-        nom_Pat.setLabelText("Nom");
-        nom_Pat.setLineColor(new java.awt.Color(153, 0, 153));
-
-        mascu_Pat.setBackground(new java.awt.Color(153, 0, 153));
-        Group_pat.add(mascu_Pat);
-        mascu_Pat.setText("Masculin");
-        mascu_Pat.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                mascu_PatActionPerformed(evt);
-            }
-        });
+        contenair.add(UpdateMed, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 450, 142, -1));
 
         femin_Pat.setBackground(new java.awt.Color(153, 0, 153));
         Group_pat.add(femin_Pat);
@@ -136,80 +126,60 @@ public final class UpdatePat extends javax.swing.JFrame {
                 femin_PatActionPerformed(evt);
             }
         });
+        contenair.add(femin_Pat, new org.netbeans.lib.awtextra.AbsoluteConstraints(218, 363, 96, -1));
+
+        mascu_Pat.setBackground(new java.awt.Color(153, 0, 153));
+        Group_pat.add(mascu_Pat);
+        mascu_Pat.setText("Masculin");
+        mascu_Pat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                mascu_PatActionPerformed(evt);
+            }
+        });
+        contenair.add(mascu_Pat, new org.netbeans.lib.awtextra.AbsoluteConstraints(33, 363, 92, -1));
+
+        adress_Pat.setLabelText("Adresse");
+        adress_Pat.setLineColor(new java.awt.Color(153, 0, 153));
+        contenair.add(adress_Pat, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 280, 296, -1));
+
+        prenom_Pat.setLabelText("Prénom");
+        prenom_Pat.setLineColor(new java.awt.Color(153, 0, 153));
+        contenair.add(prenom_Pat, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 210, 296, -1));
+
+        nom_Pat.setLabelText("Nom");
+        nom_Pat.setLineColor(new java.awt.Color(153, 0, 153));
+        contenair.add(nom_Pat, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 140, 296, -1));
 
         code_Pat.setLabelText("Code");
         code_Pat.setLineColor(new java.awt.Color(153, 0, 153));
+        contenair.add(code_Pat, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 100, 296, 18));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Mise à jour patient");
+        contenair.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 57, 296, 39));
 
-        javax.swing.GroupLayout containerLayout = new javax.swing.GroupLayout(container);
-        container.setLayout(containerLayout);
-        containerLayout.setHorizontalGroup(
-            containerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, containerLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(annuleMed, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(UpdateMed, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(containerLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(containerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(nom_Pat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(code_Pat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(adress_Pat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(prenom_Pat, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, containerLayout.createSequentialGroup()
-                .addGap(22, 22, 22)
-                .addComponent(mascu_Pat, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 89, Short.MAX_VALUE)
-                .addComponent(femin_Pat, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(29, 29, 29))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, containerLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
-        );
-        containerLayout.setVerticalGroup(
-            containerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(containerLayout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(code_Pat, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(nom_Pat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(prenom_Pat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(adress_Pat, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addGroup(containerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(mascu_Pat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(femin_Pat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 83, Short.MAX_VALUE)
-                .addGroup(containerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(UpdateMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(annuleMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(40, 40, 40))
-        );
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/components/icon/close.jpg"))); // NOI18N
+        jLabel2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel2MouseClicked(evt);
+            }
+        });
+        contenair.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 29, 25));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(container, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(contenair, javax.swing.GroupLayout.DEFAULT_SIZE, 355, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(container, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(contenair, javax.swing.GroupLayout.PREFERRED_SIZE, 554, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
@@ -283,6 +253,11 @@ public final class UpdatePat extends javax.swing.JFrame {
         sexe_pat = "Féminin";
     }//GEN-LAST:event_femin_PatActionPerformed
 
+    private void jLabel2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel2MouseClicked
+        instant = true;
+        this.dispose();
+    }//GEN-LAST:event_jLabel2MouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -298,9 +273,10 @@ public final class UpdatePat extends javax.swing.JFrame {
     private components.controls_2.TextField adress_Pat;
     private components.controls.ButtonOutLine annuleMed;
     private components.controls_2.TextField code_Pat;
-    private javax.swing.JPanel container;
+    private components.panel.PanelShadow contenair;
     private components.radio.RadioButtonCustom femin_Pat;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private components.radio.RadioButtonCustom mascu_Pat;
     private components.controls_2.TextField nom_Pat;
     private components.controls_2.TextField prenom_Pat;

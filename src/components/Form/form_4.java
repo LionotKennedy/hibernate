@@ -75,7 +75,6 @@ public final class form_4 extends javax.swing.JPanel {
         DeleteVisite = new javax.swing.JButton();
 
         jPanel1.setBackground(new java.awt.Color(153, 0, 153));
-        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         TableVisiter.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -99,8 +98,6 @@ public final class form_4 extends javax.swing.JPanel {
         });
         jScrollPane3.setViewportView(TableVisiter);
 
-        jPanel1.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 94, 1060, 514));
-
         AddVisite.setIcon(new javax.swing.ImageIcon(getClass().getResource("/components/icon/add.png"))); // NOI18N
         AddVisite.setBorder(null);
         AddVisite.setContentAreaFilled(false);
@@ -110,7 +107,6 @@ public final class form_4 extends javax.swing.JPanel {
                 AddVisiteActionPerformed(evt);
             }
         });
-        jPanel1.add(AddVisite, new org.netbeans.lib.awtextra.AbsoluteConstraints(1030, 40, 40, 32));
 
         UpdateVisite.setIcon(new javax.swing.ImageIcon(getClass().getResource("/components/icon/edit.png"))); // NOI18N
         UpdateVisite.setBorder(null);
@@ -121,7 +117,6 @@ public final class form_4 extends javax.swing.JPanel {
                 UpdateVisiteActionPerformed(evt);
             }
         });
-        jPanel1.add(UpdateVisite, new org.netbeans.lib.awtextra.AbsoluteConstraints(980, 40, 40, 33));
 
         DeleteVisite.setIcon(new javax.swing.ImageIcon(getClass().getResource("/components/icon/delete.png"))); // NOI18N
         DeleteVisite.setBorder(null);
@@ -132,7 +127,36 @@ public final class form_4 extends javax.swing.JPanel {
                 DeleteVisiteActionPerformed(evt);
             }
         });
-        jPanel1.add(DeleteVisite, new org.netbeans.lib.awtextra.AbsoluteConstraints(930, 40, 40, 34));
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(930, 930, 930)
+                .addComponent(DeleteVisite, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+                .addGap(10, 10, 10)
+                .addComponent(UpdateVisite, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+                .addGap(10, 10, 10)
+                .addComponent(AddVisite, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+                .addGap(32, 32, 32))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jScrollPane3)
+                .addGap(28, 28, 28))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(40, 40, 40)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(DeleteVisite)
+                    .addComponent(UpdateVisite, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(AddVisite, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(20, 20, 20)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 514, Short.MAX_VALUE)
+                .addGap(27, 27, 27))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);

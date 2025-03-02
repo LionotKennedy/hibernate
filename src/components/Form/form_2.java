@@ -76,7 +76,6 @@ public final class form_2 extends javax.swing.JPanel {
         delete_Med = new javax.swing.JButton();
 
         jPanel1.setBackground(new java.awt.Color(0, 153, 0));
-        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         Table_Med.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -107,8 +106,6 @@ public final class form_2 extends javax.swing.JPanel {
         });
         jScrollPane1.setViewportView(Table_Med);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 87, 1050, 516));
-
         add.setIcon(new javax.swing.ImageIcon(getClass().getResource("/components/icon/add.png"))); // NOI18N
         add.setBorder(null);
         add.setContentAreaFilled(false);
@@ -117,7 +114,6 @@ public final class form_2 extends javax.swing.JPanel {
                 addActionPerformed(evt);
             }
         });
-        jPanel1.add(add, new org.netbeans.lib.awtextra.AbsoluteConstraints(1030, 30, 40, -1));
 
         UpdateMed.setIcon(new javax.swing.ImageIcon(getClass().getResource("/components/icon/edit.png"))); // NOI18N
         UpdateMed.setBorder(null);
@@ -127,7 +123,6 @@ public final class form_2 extends javax.swing.JPanel {
                 UpdateMedActionPerformed(evt);
             }
         });
-        jPanel1.add(UpdateMed, new org.netbeans.lib.awtextra.AbsoluteConstraints(980, 30, 40, -1));
 
         delete_Med.setIcon(new javax.swing.ImageIcon(getClass().getResource("/components/icon/delete.png"))); // NOI18N
         delete_Med.setBorder(null);
@@ -137,7 +132,36 @@ public final class form_2 extends javax.swing.JPanel {
                 delete_MedActionPerformed(evt);
             }
         });
-        jPanel1.add(delete_Med, new org.netbeans.lib.awtextra.AbsoluteConstraints(930, 30, 40, -1));
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(930, 930, 930)
+                .addComponent(delete_Med, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+                .addGap(10, 10, 10)
+                .addComponent(UpdateMed, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+                .addGap(10, 10, 10)
+                .addComponent(add, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
+                .addGap(20, 20, 20))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1)
+                .addGap(22, 22, 22))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(delete_Med)
+                    .addComponent(UpdateMed)
+                    .addComponent(add))
+                .addGap(23, 23, 23)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 516, Short.MAX_VALUE)
+                .addGap(27, 27, 27))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -145,14 +169,14 @@ public final class form_2 extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1090, Short.MAX_VALUE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 652, Short.MAX_VALUE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
@@ -187,6 +211,7 @@ public final class form_2 extends javax.swing.JPanel {
                 if (addModal.isInstant()) {
 //                    DisplayMed();
                     loadTable();
+                    ControlsButton();
                 }
             }
         });

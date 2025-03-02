@@ -59,13 +59,28 @@ public final class DeletePat extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        Contenaire = new components.controls.PanelRound();
-        annulerSup = new components.controls.ButtonOutLine();
-        Comf = new components.controls.ButtonOutLine();
+        contenair = new components.panel.PanelShadow();
         jLabel1 = new javax.swing.JLabel();
         dataSuppr = new javax.swing.JLabel();
+        annulerSup = new components.controls.ButtonOutLine();
+        Comf = new components.controls.ButtonOutLine();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setUndecorated(true);
+
+        contenair.setShadowOpacity(1.0F);
+        contenair.setShadowSize(3);
+        contenair.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel1.setText(" Êtes-vous sûr de vouloir supprimer le ? :");
+        contenair.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 130, -1, 36));
+
+        dataSuppr.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        contenair.add(dataSuppr, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 130, 30, 36));
 
         annulerSup.setBackground(new java.awt.Color(102, 102, 102));
         annulerSup.setText("Cancel");
@@ -74,6 +89,7 @@ public final class DeletePat extends javax.swing.JFrame {
                 annulerSupActionPerformed(evt);
             }
         });
+        contenair.add(annulerSup, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 210, 180, -1));
 
         Comf.setBackground(new java.awt.Color(204, 0, 0));
         Comf.setForeground(new java.awt.Color(255, 0, 0));
@@ -83,58 +99,42 @@ public final class DeletePat extends javax.swing.JFrame {
                 ComfActionPerformed(evt);
             }
         });
+        contenair.add(Comf, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 210, 170, -1));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel1.setText(" Êtes-vous sûr de vouloir supprimer le ? :");
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/components/icon/close.jpg"))); // NOI18N
+        jLabel2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel2MouseClicked(evt);
+            }
+        });
+        contenair.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 28, 28));
 
-        dataSuppr.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel3.setText("Suppression patient");
+        contenair.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 100, 300, -1));
 
-        javax.swing.GroupLayout ContenaireLayout = new javax.swing.GroupLayout(Contenaire);
-        Contenaire.setLayout(ContenaireLayout);
-        ContenaireLayout.setHorizontalGroup(
-            ContenaireLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(ContenaireLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(annulerSup, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(26, 26, 26)
-                .addComponent(Comf, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-            .addGroup(ContenaireLayout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(dataSuppr, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        ContenaireLayout.setVerticalGroup(
-            ContenaireLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ContenaireLayout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addGroup(ContenaireLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(dataSuppr, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, 36, Short.MAX_VALUE)
-                .addGroup(ContenaireLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(annulerSup, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Comf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap())
-        );
+        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/components/icon/1.gif"))); // NOI18N
+        contenair.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 30, 50, 50));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(Contenaire, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(contenair, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(Contenaire, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addGap(0, 0, 0)
+                .addComponent(contenair, javax.swing.GroupLayout.DEFAULT_SIZE, 281, Short.MAX_VALUE)
+                .addGap(0, 0, 0))
         );
 
         pack();
@@ -167,6 +167,11 @@ public final class DeletePat extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_ComfActionPerformed
 
+    private void jLabel2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel2MouseClicked
+        instant = true;
+        this.dispose();
+    }//GEN-LAST:event_jLabel2MouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -179,10 +184,13 @@ public final class DeletePat extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private components.controls.ButtonOutLine Comf;
-    private components.controls.PanelRound Contenaire;
     private components.controls.ButtonOutLine annulerSup;
+    private components.panel.PanelShadow contenair;
     private javax.swing.JLabel dataSuppr;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     // End of variables declaration//GEN-END:variables
 
 //        this.setLocationRelativeTo(null);
