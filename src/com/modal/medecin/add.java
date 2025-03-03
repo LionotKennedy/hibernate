@@ -3,10 +3,15 @@ package com.modal.medecin;
 import com.centremedical.dao.MedecinDAO;
 import com.centremedical.model.Medecin;
 import com.centremedical.util.HibernateUtil;
+import components.message.addsuccess;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import javax.swing.JFrame;
+import org.jdesktop.animation.timing.Animator;
+import org.jdesktop.animation.timing.TimingTargetAdapter;
+import org.jdesktop.animation.timing.interpolation.SplineInterpolator;
 
 public class add extends javax.swing.JFrame {
 
@@ -15,6 +20,7 @@ public class add extends javax.swing.JFrame {
     public static PreparedStatement prepare = null;
 
     static boolean instant;
+    addsuccess ajouter = new addsuccess();
 
     public add() {
         initComponents();
@@ -151,6 +157,7 @@ public class add extends javax.swing.JFrame {
     }
 //  *********  ENDING ACT *********
 
+
     private void nom_MedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nom_MedActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_nom_MedActionPerformed
@@ -179,13 +186,34 @@ public class add extends javax.swing.JFrame {
             MedecinDAO controller = new MedecinDAO(HibernateUtil.getSessionFactory());
             controller.save(med);
             this.hide();
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Medecin ont été ajouté avec succès.",
-                    "Success",
-                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
-            instant = true;
-            this.dispose();
+//            javax.swing.JOptionPane.showMessageDialog(this,
+//                    "Medecin ont été ajouté avec succès.",
+//                    "Success",
+//                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+//            instant = true;
+//            this.dispose();
+            ajouter.setVisible(true);
+            Animator animator = new Animator(4000); // Durée de l'animation (500ms)
+            animator.setInterpolator(new SplineInterpolator(1f, 0f, 1f, 1f)); // Courbe d'interpolation
+            animator.addTarget(new TimingTargetAdapter() {
+                @Override
+                public void timingEvent(float fraction) {
+                    // Ici, vous pouvez mettre à jour les propriétés de votre fenêtre
+                    // en fonction de l'avancement de l'animation, par exemple :
+                    ajouter.setOpacity(1 - fraction); // Diminuer l'opacité de la fenêtre
+                }
+
+                @Override
+                public void end() {
+                    // Fermer la fenêtre après la fin de l'animation
+                    ajouter.dispose();
+                }
+            });
+
+            animator.start();
         }
+        instant = true;
+        this.dispose();
     }//GEN-LAST:event_AddMedActionPerformed
 //  *********  ENDING MEDECINS *********
 

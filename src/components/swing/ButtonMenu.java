@@ -33,14 +33,17 @@ public class ButtonMenu extends JButton {
     private float animatSize;
     private Point pressedPoint;
     private float alpha;
-    private Color effectColor = new Color(173, 173, 173);
+//    private Color effectColor = new Color(173, 173, 173);
+    private Color effectColor = new Color(0, 0, 0);
 
     public ButtonMenu() {
         setContentAreaFilled(false);
         setBorder(new EmptyBorder(8, 10, 8, 10));
         setHorizontalAlignment(JButton.LEFT);
         setBackground(new Color(43, 44, 75));
-        setForeground(new Color(250, 250, 250));
+//        setBackground(new Color(255, 255, 255));
+//        setForeground(new Color(250, 250, 250));
+        setForeground(new Color(28, 28, 28));
         setCursor(new Cursor(Cursor.HAND_CURSOR));
         addMouseListener(new MouseAdapter() {
             @Override
@@ -69,6 +72,10 @@ public class ButtonMenu extends JButton {
         animator.setResolution(0);
     }
 
+    /**
+     *
+     * @param grphcs
+     */
     @Override
     protected void paintComponent(Graphics grphcs) {
         int width = getWidth();
@@ -94,8 +101,14 @@ public class ButtonMenu extends JButton {
             int height = getHeight();
             Graphics2D g2 = (Graphics2D) grphcs.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g2.setColor(new Color(25, 25, 25));
+//            g2.setColor(new Color(25, 25, 25));
+            g2.setColor(new Color(153, 0, 153));
             g2.fillRoundRect(0, 0, width - 1, height - 1, 10, 10);
+            setForeground(new Color(250, 250, 250));
+//            setForeground(new Color(0, 0, 0));
+        } else {
+//            setForeground(new Color(0, 0, 0));
+            setForeground(new Color(28, 28, 28));
         }
         super.paint(grphcs);
     }

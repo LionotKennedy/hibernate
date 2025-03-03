@@ -6,12 +6,16 @@ import com.centremedical.dao.VisiterDAO;
 import com.centremedical.model.Visiter;
 import com.centremedical.util.HibernateUtil;
 import components.Form.form_4;
+import components.message.updatesuccess;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.List;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import org.jdesktop.animation.timing.Animator;
+import org.jdesktop.animation.timing.TimingTargetAdapter;
+import org.jdesktop.animation.timing.interpolation.SplineInterpolator;
 //import pages.page;
 
 public final class UpdateVisite extends javax.swing.JFrame {
@@ -28,6 +32,7 @@ public final class UpdateVisite extends javax.swing.JFrame {
     private Visiter currentVisiter;
 
     static boolean instant;
+    updatesuccess update = new updatesuccess();
 
     public UpdateVisite() {
         initComponents();
@@ -197,7 +202,7 @@ public final class UpdateVisite extends javax.swing.JFrame {
                 .addGroup(conteneairLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(CancelVisi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(UpdateVisite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(98, Short.MAX_VALUE))
+                .addContainerGap(69, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -260,11 +265,27 @@ public final class UpdateVisite extends javax.swing.JFrame {
             visiterDAO.update(currentVisiter);
 
             this.hide();
-            JOptionPane.showMessageDialog(this,
-                    "Appointment updated successfully",
-                    "Success",
-                    JOptionPane.INFORMATION_MESSAGE);
+            update.setVisible(true);
+            Animator animator = new Animator(4000); // Durée de l'animation (500ms)
+            animator.setInterpolator(new SplineInterpolator(1f, 0f, 1f, 1f)); // Courbe d'interpolation
+            animator.addTarget(new TimingTargetAdapter() {
+                @Override
+                public void timingEvent(float fraction) {
+                    // Ici, vous pouvez mettre à jour les propriétés de votre fenêtre
+                    // en fonction de l'avancement de l'animation, par exemple :
+                    update.setOpacity(1 - fraction); // Diminuer l'opacité de la fenêtre
+                }
+
+                @Override
+                public void end() {
+                    // Fermer la fenêtre après la fin de l'animation
+                    update.dispose();
+                }
+            });
+
+            animator.start();
             instant = true;
+            this.dispose();
 
             // Close the form
             this.dispose();

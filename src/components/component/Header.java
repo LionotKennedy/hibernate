@@ -46,7 +46,11 @@ public final class Header extends javax.swing.JPanel {
         lbName = new javax.swing.JLabel();
         teste = new javax.swing.JLabel();
 
+        setBackground(new java.awt.Color(255, 255, 255));
+
+        panelShadow1.setBackground(new java.awt.Color(255, 255, 255));
         panelShadow1.setPreferredSize(new java.awt.Dimension(628, 50));
+        panelShadow1.setShadowOpacity(0.6F);
 
         lbName.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lbName.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);

@@ -86,19 +86,19 @@ public final class page extends javax.swing.JFrame {
     private void initComponents() {
 
         roundPanel1 = new components.controls.RoundPanel();
-        contenair = new javax.swing.JPanel();
         header1 = new components.component.Header();
         menu1 = new components.component.Menu();
+        contenair = new components.panel.PanelShadow();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setUndecorated(true);
 
-        roundPanel1.setBackground(new java.awt.Color(0, 0, 0));
+        roundPanel1.setBackground(new java.awt.Color(255, 255, 255));
         roundPanel1.setPreferredSize(new java.awt.Dimension(1371, 730));
 
-        contenair.setBackground(new java.awt.Color(153, 0, 153));
-        contenair.setLayout(new java.awt.BorderLayout());
+        header1.setBackground(new java.awt.Color(255, 255, 255));
 
-        header1.setBackground(new java.awt.Color(60, 63, 65));
+        contenair.setLayout(new java.awt.BorderLayout());
 
         javax.swing.GroupLayout roundPanel1Layout = new javax.swing.GroupLayout(roundPanel1);
         roundPanel1.setLayout(roundPanel1Layout);
@@ -107,7 +107,7 @@ public final class page extends javax.swing.JFrame {
             .addGroup(roundPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(menu1, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(contenair, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
             .addComponent(header1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 1390, Short.MAX_VALUE)
@@ -122,7 +122,7 @@ public final class page extends javax.swing.JFrame {
                     .addGroup(roundPanel1Layout.createSequentialGroup()
                         .addComponent(menu1, javax.swing.GroupLayout.DEFAULT_SIZE, 706, Short.MAX_VALUE)
                         .addGap(8, 8, 8))
-                    .addGroup(roundPanel1Layout.createSequentialGroup()
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, roundPanel1Layout.createSequentialGroup()
                         .addComponent(contenair, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGap(20, 20, 20))))
         );
@@ -334,7 +334,7 @@ public final class page extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel contenair;
+    private components.panel.PanelShadow contenair;
     private components.component.Header header1;
     private components.component.Menu menu1;
     private components.controls.RoundPanel roundPanel1;

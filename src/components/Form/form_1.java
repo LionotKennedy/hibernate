@@ -62,8 +62,7 @@ public class form_1 extends javax.swing.JPanel {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
-        jPanel2.setBackground(new java.awt.Color(0, 0, 204));
-
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Total du medecin");
 
         progress1.setBackground(new java.awt.Color(51, 204, 0));
@@ -95,8 +94,7 @@ public class form_1 extends javax.swing.JPanel {
                 .addContainerGap())
         );
 
-        jPanel3.setBackground(new java.awt.Color(0, 0, 153));
-
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("Total du patient");
 
         progress2.setBackground(new java.awt.Color(132, 66, 246));
@@ -125,8 +123,7 @@ public class form_1 extends javax.swing.JPanel {
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
-        jPanel4.setBackground(new java.awt.Color(0, 0, 153));
-
+        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel3.setText("Total du visite");
 
         progress3.setBackground(new java.awt.Color(66, 193, 246));

@@ -4,14 +4,20 @@ import com.centremedical.dao.MedecinDAO;
 import com.centremedical.model.Medecin;
 import com.centremedical.util.HibernateUtil;
 import components.Form.form_2;
+import components.message.deletesuccess;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import org.jdesktop.animation.timing.Animator;
+import org.jdesktop.animation.timing.TimingTargetAdapter;
+import org.jdesktop.animation.timing.interpolation.SplineInterpolator;
 //import pages.page;
 
 public final class Delete extends javax.swing.JFrame {
+
+    deletesuccess delete = new deletesuccess();
 
     public static Connection con = null;
     public static ResultSet resul = null;
@@ -152,11 +158,32 @@ public final class Delete extends javax.swing.JFrame {
             Long id = Long.parseLong(recuprer); // Convertir en Long
             Medecin medecin = medecinDAO.getById(id);
             if (medecin != null) {
+//                System.out.println("ID TSIK " + id);
                 // medecin.setNom(txtNom.getText());
-                medecin.setCodemed(Long.parseLong(jLabel1.getText())); // Correction ici
+                medecin.setCodemed(Long.parseLong(dataSuppr.getText())); // Correction ici
                 medecinDAO.delete(medecin);
                 this.hide();
-                JOptionPane.showMessageDialog(this, "Suppression à jour réussie !", "Success", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+//                JOptionPane.showMessageDialog(this, "Suppression à jour réussie !", "Success", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+                delete.setVisible(true);
+                Animator animator = new Animator(4000); // Durée de l'animation (500ms)
+                animator.setInterpolator(new SplineInterpolator(1f, 0f, 1f, 1f)); // Courbe d'interpolation
+                animator.addTarget(new TimingTargetAdapter() {
+                    @Override
+                    public void timingEvent(float fraction) {
+                        // Ici, vous pouvez mettre à jour les propriétés de votre fenêtre
+                        // en fonction de l'avancement de l'animation, par exemple :
+                        delete.setOpacity(1 - fraction); // Diminuer l'opacité de la fenêtre
+                    }
+
+                    @Override
+                    public void end() {
+                        // Fermer la fenêtre après la fin de l'animation
+                        delete.dispose();
+                    }
+                });
+
+                animator.start();
                 instant = true;
                 this.dispose();
             }

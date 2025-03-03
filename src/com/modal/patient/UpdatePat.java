@@ -4,11 +4,15 @@ import com.centremedical.dao.PatientDAO;
 import com.centremedical.model.Patient;
 import com.centremedical.util.HibernateUtil;
 import components.Form.form_3;
+import components.message.updatesuccess;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import org.jdesktop.animation.timing.Animator;
+import org.jdesktop.animation.timing.TimingTargetAdapter;
+import org.jdesktop.animation.timing.interpolation.SplineInterpolator;
 //import pages.page;
 
 public final class UpdatePat extends javax.swing.JFrame {
@@ -22,6 +26,7 @@ public final class UpdatePat extends javax.swing.JFrame {
     private PatientDAO patientDAO;
 
     static boolean instant;
+    updatesuccess update = new updatesuccess();
 
     public UpdatePat() {
         initComponents();
@@ -227,12 +232,25 @@ public final class UpdatePat extends javax.swing.JFrame {
                 patient.setAdresse(A3);
                 patientDAO.update(patient);
                 this.hide();
-//                JOptionPane.showMessageDialog(this, "Mise à jour réussie !");
-                javax.swing.JOptionPane.showMessageDialog(this,
-                        "Mise à jour réussie !.",
-                        "Success",
-                        javax.swing.JOptionPane.INFORMATION_MESSAGE);
-                dispose();
+                update.setVisible(true);
+                Animator animator = new Animator(4000); // Durée de l'animation (500ms)
+                animator.setInterpolator(new SplineInterpolator(1f, 0f, 1f, 1f)); // Courbe d'interpolation
+                animator.addTarget(new TimingTargetAdapter() {
+                    @Override
+                    public void timingEvent(float fraction) {
+                        // Ici, vous pouvez mettre à jour les propriétés de votre fenêtre
+                        // en fonction de l'avancement de l'animation, par exemple :
+                        update.setOpacity(1 - fraction); // Diminuer l'opacité de la fenêtre
+                    }
+
+                    @Override
+                    public void end() {
+                        // Fermer la fenêtre après la fin de l'animation
+                        update.dispose();
+                    }
+                });
+
+                animator.start();
             }
             instant = true;
             this.dispose();

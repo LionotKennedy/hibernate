@@ -100,6 +100,7 @@ public class TitleBar_2 extends JComponent {
             public void actionPerformed(ActionEvent e) {
                 System.out.println("Minimize");
                 fram.setState(JFrame.ICONIFIED);
+//                fram.setState(mainpory.ICONIFIED);
             }
         });
         resize.addActionListener(new ActionListener() {

@@ -4,6 +4,7 @@ import com.centremedical.dao.MedecinDAO;
 import com.centremedical.dao.PatientDAO;
 import com.centremedical.dao.VisiterDAO;
 import com.centremedical.model.Visiter;
+import components.message.addsuccess;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -11,6 +12,9 @@ import java.util.List;
 import javax.swing.JFrame;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
+import org.jdesktop.animation.timing.Animator;
+import org.jdesktop.animation.timing.TimingTargetAdapter;
+import org.jdesktop.animation.timing.interpolation.SplineInterpolator;
 
 public final class AddVisite extends javax.swing.JFrame {
 
@@ -19,6 +23,7 @@ public final class AddVisite extends javax.swing.JFrame {
     public static PreparedStatement prepare = null;
 
     static boolean instant;
+    addsuccess ajouter = new addsuccess();
 
     private SessionFactory sessionFactory;
 
@@ -131,7 +136,7 @@ public final class AddVisite extends javax.swing.JFrame {
                         .addComponent(MedCombo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(PatCombo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(DateVisite, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addGap(28, 28, 28))
+                .addGap(16, 16, 16))
         );
         contenairLayout.setVerticalGroup(
             contenairLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -146,25 +151,25 @@ public final class AddVisite extends javax.swing.JFrame {
                 .addComponent(PatCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(38, 38, 38)
                 .addComponent(DateVisite, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(56, 56, 56)
+                .addGap(44, 44, 44)
                 .addGroup(contenairLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(CancelVisi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(AjouterVisite, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(105, Short.MAX_VALUE))
+                .addContainerGap(81, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(contenair, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 330, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(contenair, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(0, 0, 0)
                 .addComponent(contenair, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addContainerGap(27, Short.MAX_VALUE))
         );
 
         pack();
@@ -217,10 +222,25 @@ public final class AddVisite extends javax.swing.JFrame {
 
             visiterDAO.save(visiter);
             this.hide();
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Visite ont été ajouté avec succès.",
-                    "Success",
-                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            ajouter.setVisible(true);
+            Animator animator = new Animator(4000); // Durée de l'animation (500ms)
+            animator.setInterpolator(new SplineInterpolator(1f, 0f, 1f, 1f)); // Courbe d'interpolation
+            animator.addTarget(new TimingTargetAdapter() {
+                @Override
+                public void timingEvent(float fraction) {
+                    // Ici, vous pouvez mettre à jour les propriétés de votre fenêtre
+                    // en fonction de l'avancement de l'animation, par exemple :
+                    ajouter.setOpacity(1 - fraction); // Diminuer l'opacité de la fenêtre
+                }
+
+                @Override
+                public void end() {
+                    // Fermer la fenêtre après la fin de l'animation
+                    ajouter.dispose();
+                }
+            });
+
+            animator.start();
             instant = true;
             this.dispose();
             // Clear form

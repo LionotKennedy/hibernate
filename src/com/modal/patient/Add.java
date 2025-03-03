@@ -3,11 +3,14 @@ package com.modal.patient;
 import com.centremedical.dao.PatientDAO;
 import com.centremedical.model.Patient;
 import com.centremedical.util.HibernateUtil;
+import components.message.addsuccess;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import javax.swing.JFrame;
-import javax.swing.JOptionPane;
+import org.jdesktop.animation.timing.Animator;
+import org.jdesktop.animation.timing.TimingTargetAdapter;
+import org.jdesktop.animation.timing.interpolation.SplineInterpolator;
 
 public class Add extends javax.swing.JFrame {
 
@@ -18,6 +21,7 @@ public class Add extends javax.swing.JFrame {
     public String sex;
 
     static boolean instant;
+    addsuccess ajouter = new addsuccess();
 
     public Add() {
         initComponents();
@@ -227,13 +231,30 @@ public class Add extends javax.swing.JFrame {
             PatientDAO controller = new PatientDAO(HibernateUtil.getSessionFactory());
             controller.save(pat);
             this.hide();
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Patient ont été ajouté avec succès.",
-                    "Success",
-                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
-            instant = true;
-            this.dispose();
+
+            ajouter.setVisible(true);
+            Animator animator = new Animator(4000); // Durée de l'animation (500ms)
+            animator.setInterpolator(new SplineInterpolator(1f, 0f, 1f, 1f)); // Courbe d'interpolation
+            animator.addTarget(new TimingTargetAdapter() {
+                @Override
+                public void timingEvent(float fraction) {
+                    // Ici, vous pouvez mettre à jour les propriétés de votre fenêtre
+                    // en fonction de l'avancement de l'animation, par exemple :
+                    ajouter.setOpacity(1 - fraction); // Diminuer l'opacité de la fenêtre
+                }
+
+                @Override
+                public void end() {
+                    // Fermer la fenêtre après la fin de l'animation
+                    ajouter.dispose();
+                }
+            });
+
+            animator.start();
         }
+        instant = true;
+        this.dispose();
+
     }//GEN-LAST:event_add_PatbtnActionPerformed
 //  *********  ENDING PATIENT *********
 

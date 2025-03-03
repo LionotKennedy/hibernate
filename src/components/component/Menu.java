@@ -21,6 +21,7 @@ public class Menu extends javax.swing.JPanel {
         setOpaque(false);
         ScrollBarCustom sb = new ScrollBarCustom();
         sb.setForeground(new Color(130, 130, 130, 100));
+//        sb.setForeground(new Color(0, 0, 0));
         jScrollPane1.setVerticalScrollBar(sb);
         panelMenu.setLayout(new MigLayout("wrap, fillx, inset 3", "[fill]", "[]0[]"));
     }
@@ -31,7 +32,7 @@ public class Menu extends javax.swing.JPanel {
         addMenu(new ImageIcon(getClass().getResource("/components/icon/2.png")), "Medecin", 1);
         addMenu(new ImageIcon(getClass().getResource("/components/icon/3.png")), "Patient", 2);
         addMenu(new ImageIcon(getClass().getResource("/components/icon/4.png")), "Visite", 3);
-        
+
 //        addMenu(new ImageIcon(getClass().getResource("/com/raven/icon/5.png")), "Note", 4);
 //        addMenu(new ImageIcon(getClass().getResource("/com/raven/icon/6.png")), "Export", 5);
 //        addMenu(new ImageIcon(getClass().getResource("/com/raven/icon/7.png")), "Import", 6);
@@ -78,9 +79,11 @@ public class Menu extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         panelMenu = new javax.swing.JPanel();
 
+        setBackground(new java.awt.Color(255, 255, 255));
         setPreferredSize(new java.awt.Dimension(220, 680));
 
-        panelShadow1.setBackground(new java.awt.Color(51, 51, 51));
+        panelShadow1.setBackground(new java.awt.Color(255, 255, 255));
+        panelShadow1.setShadowOpacity(0.6F);
 
         imageAvatar1.setForeground(new java.awt.Color(255, 255, 255));
         imageAvatar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/components/icon/Image.png"))); // NOI18N
@@ -102,12 +105,13 @@ public class Menu extends javax.swing.JPanel {
                 .addContainerGap(23, Short.MAX_VALUE))
         );
 
-        panelShadow2.setBackground(new java.awt.Color(0, 0, 255));
+        panelShadow2.setBackground(new java.awt.Color(255, 255, 255));
+        panelShadow2.setShadowOpacity(0.6F);
 
         jScrollPane1.setBorder(null);
         jScrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 
-        panelMenu.setBackground(new java.awt.Color(51, 51, 51));
+        panelMenu.setBackground(new java.awt.Color(255, 255, 255));
         panelMenu.setRequestFocusEnabled(false);
 
         javax.swing.GroupLayout panelMenuLayout = new javax.swing.GroupLayout(panelMenu);
@@ -136,8 +140,8 @@ public class Menu extends javax.swing.JPanel {
             panelShadow2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelShadow2Layout.createSequentialGroup()
                 .addGap(27, 27, 27)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 560, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 548, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(18, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
