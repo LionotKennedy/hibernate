@@ -211,9 +211,9 @@ public class add extends javax.swing.JFrame {
             });
 
             animator.start();
+            instant = true;
+            this.dispose();
         }
-        instant = true;
-        this.dispose();
     }//GEN-LAST:event_AddMedActionPerformed
 //  *********  ENDING MEDECINS *********
 

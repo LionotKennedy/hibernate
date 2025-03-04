@@ -97,6 +97,8 @@ public final class form_3 extends javax.swing.JPanel {
         searchPat = new components.controls_2.TextField();
         jLabel1 = new javax.swing.JLabel();
 
+        panelShadow1.setShadowSize(3);
+
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         Table_Pat.setModel(new javax.swing.table.DefaultTableModel(
@@ -110,7 +112,7 @@ public final class form_3 extends javax.swing.JPanel {
                 "Code", "Nom", "Prénom", "Sex", "Adresse"
             }
         ));
-        Table_Pat.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        Table_Pat.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         Table_Pat.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 Table_PatMouseClicked(evt);

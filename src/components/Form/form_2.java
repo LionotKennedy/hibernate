@@ -76,6 +76,8 @@ public final class form_2 extends javax.swing.JPanel {
         UpdateMed = new javax.swing.JButton();
         delete_Med = new javax.swing.JButton();
 
+        panelShadow1.setShadowSize(3);
+
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         Table_Med.setModel(new javax.swing.table.DefaultTableModel(
@@ -89,9 +91,10 @@ public final class form_2 extends javax.swing.JPanel {
                 "Code", "Nom", "Prénom", "Grade"
             }
         ));
-        Table_Med.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        Table_Med.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         Table_Med.setPreferredScrollableViewportSize(new java.awt.Dimension(450, 568));
         Table_Med.setSelectionBackground(new java.awt.Color(153, 90, 164));
+        Table_Med.setShowGrid(false);
         Table_Med.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 Table_MedMouseClicked(evt);

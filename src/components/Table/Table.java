@@ -8,7 +8,6 @@ import javax.swing.JTable;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import components.scroll.ScrollBar;
-import components.system.SystemColors;
 
 public class Table extends JTable {
 

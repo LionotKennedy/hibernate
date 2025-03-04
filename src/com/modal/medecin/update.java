@@ -261,10 +261,10 @@ public final class update extends javax.swing.JFrame {
                 });
 
                 animator.start();
+                instant = true;
+                this.dispose();
             }
 
-            instant = true;
-            this.dispose();
         }
     }//GEN-LAST:event_UpdateMedActionPerformed
 

@@ -75,6 +75,8 @@ public final class form_4 extends javax.swing.JPanel {
         UpdateVisite = new javax.swing.JButton();
         DeleteVisite = new javax.swing.JButton();
 
+        panelShadow1.setShadowSize(3);
+
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         TableVisiter.setModel(new javax.swing.table.DefaultTableModel(
@@ -88,7 +90,7 @@ public final class form_4 extends javax.swing.JPanel {
                 "Code Medecins", "Code Patients", "Date de visite"
             }
         ));
-        TableVisiter.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        TableVisiter.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         TableVisiter.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 TableVisiterMouseClicked(evt);

@@ -50,9 +50,10 @@ public final class Header extends javax.swing.JPanel {
 
         panelShadow1.setBackground(new java.awt.Color(255, 255, 255));
         panelShadow1.setPreferredSize(new java.awt.Dimension(628, 50));
-        panelShadow1.setShadowOpacity(0.6F);
+        panelShadow1.setShadowSize(3);
 
-        lbName.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lbName.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lbName.setForeground(new java.awt.Color(102, 102, 102));
         lbName.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         lbName.setText("RAZAFIMINDIMBY Lionot");
 
@@ -65,8 +66,8 @@ public final class Header extends javax.swing.JPanel {
                 .addComponent(titleBar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(116, 116, 116)
                 .addComponent(teste, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)
-                .addComponent(lbName, javax.swing.GroupLayout.PREFERRED_SIZE, 296, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(lbName, javax.swing.GroupLayout.DEFAULT_SIZE, 311, Short.MAX_VALUE)
                 .addContainerGap())
         );
         panelShadow1Layout.setVerticalGroup(
