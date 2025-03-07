@@ -5,15 +5,10 @@ import com.centremedical.util.HibernateUtil;
 import com.modal.patient.DeletePat;
 import com.modal.patient.UpdatePat;
 import com.modal.patient.Add;
-import static connexionDB.connexion.connex;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import net.proteanit.sql.DbUtils;
-import pages.page;
 
 public final class form_3 extends javax.swing.JPanel {
 
