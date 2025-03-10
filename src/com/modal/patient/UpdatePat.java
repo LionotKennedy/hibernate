@@ -5,6 +5,7 @@ import com.centremedical.model.Patient;
 import com.centremedical.util.HibernateUtil;
 import components.Form.form_3;
 import components.message.updatesuccess;
+import java.awt.Color;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -203,13 +204,15 @@ public final class UpdatePat extends javax.swing.JFrame {
         if (A1.isEmpty()) {
             nom_Pat.setHelperText("Veuillez remplir le champ nom.");
             nom_Pat.grabFocus();
-//             email.setBackground(Color.PINK);
+            nom_Pat.setLineColor(Color.red);
         } else if (A2.isEmpty()) {
             prenom_Pat.setHelperText("Veuillez remplir le champ prénom.");
             prenom_Pat.grabFocus();
+            prenom_Pat.setLineColor(Color.red);
         } else if (A3.isEmpty()) {
             adress_Pat.setHelperText("Veuillez remplir le champ adresse.");
             adress_Pat.grabFocus();
+            adress_Pat.setLineColor(Color.red);
         } else {
             if (mascu_Pat.isSelected()) {
                 A5 = mascu_Pat.getText();

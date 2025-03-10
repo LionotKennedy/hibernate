@@ -5,6 +5,7 @@ import com.centremedical.model.Medecin;
 import com.centremedical.util.HibernateUtil;
 import components.Form.form_2;
 import components.message.updatesuccess;
+import java.awt.Color;
 import javax.swing.JFrame;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -220,13 +221,15 @@ public final class update extends javax.swing.JFrame {
         if (nom.isEmpty()) {
             nom_Med.setHelperText("Veuillez remplir le champ nom.");
             nom_Med.grabFocus();
-//             email.setBackground(Color.PINK);
+            nom_Med.setLineColor(Color.red);
         } else if (prenom.isEmpty()) {
             prenom_Med.setHelperText("Veuillez remplir le champ prénom.");
             prenom_Med.grabFocus();
+            prenom_Med.setLineColor(Color.red);
         } else if (grade.isEmpty()) {
             grade_Med.setHelperText("Veuillez remplir le champ grade.");
             grade_Med.grabFocus();
+            grade_Med.setLineColor(Color.red);
         } else {
 
             Long id = Long.parseLong(recuprer); // Convertir en Long

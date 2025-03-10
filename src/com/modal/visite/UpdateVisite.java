@@ -6,6 +6,8 @@ import com.centremedical.dao.VisiterDAO;
 import com.centremedical.model.Visiter;
 import com.centremedical.util.HibernateUtil;
 import components.Form.form_4;
+import components.message.adderror1;
+import components.message.adderror2;
 import components.message.updatesuccess;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -33,6 +35,8 @@ public final class UpdateVisite extends javax.swing.JFrame {
 
     static boolean instant;
     updatesuccess update = new updatesuccess();
+    adderror1 error1 = new adderror1();
+    adderror2 error2 = new adderror2();
 
     public UpdateVisite() {
         initComponents();
@@ -100,6 +104,50 @@ public final class UpdateVisite extends javax.swing.JFrame {
                     "Error",
                     JOptionPane.ERROR_MESSAGE);
         }
+    }
+
+    private void messageError1() {
+        error1.setVisible(true);
+        Animator animator = new Animator(5000); // Durée de l'animation (500ms)
+        animator.setInterpolator(new SplineInterpolator(1f, 0f, 1f, 1f)); // Courbe d'interpolation
+        animator.addTarget(new TimingTargetAdapter() {
+            @Override
+            public void timingEvent(float fraction) {
+                // Ici, vous pouvez mettre à jour les propriétés de votre fenêtre
+                // en fonction de l'avancement de l'animation, par exemple :
+                error1.setOpacity(1 - fraction); // Diminuer l'opacité de la fenêtre
+            }
+
+            @Override
+            public void end() {
+                // Fermer la fenêtre après la fin de l'animation
+                error1.dispose();
+            }
+        });
+
+        animator.start();
+    }
+
+    private void messageError2() {
+        error2.setVisible(true);
+        Animator animator = new Animator(5000); // Durée de l'animation (500ms)
+        animator.setInterpolator(new SplineInterpolator(1f, 0f, 1f, 1f)); // Courbe d'interpolation
+        animator.addTarget(new TimingTargetAdapter() {
+            @Override
+            public void timingEvent(float fraction) {
+                // Ici, vous pouvez mettre à jour les propriétés de votre fenêtre
+                // en fonction de l'avancement de l'animation, par exemple :
+                error2.setOpacity(1 - fraction); // Diminuer l'opacité de la fenêtre
+            }
+
+            @Override
+            public void end() {
+                // Fermer la fenêtre après la fin de l'animation
+                error2.dispose();
+            }
+        });
+
+        animator.start();
     }
 
     @SuppressWarnings("unchecked")
@@ -235,10 +283,11 @@ public final class UpdateVisite extends javax.swing.JFrame {
             if (medecinIdStr == null || medecinIdStr.isEmpty()
                     || patientIdStr == null || patientIdStr.isEmpty()
                     || selectedDate == null) {
-                JOptionPane.showMessageDialog(this,
-                        "Please select all required fields",
-                        "Validation Error",
-                        JOptionPane.ERROR_MESSAGE);
+//                JOptionPane.showMessageDialog(this,
+//                        "Please select all required fields",
+//                        "Validation Error",
+//                        JOptionPane.ERROR_MESSAGE);
+                messageError1();
                 return;
             }
 
@@ -249,10 +298,11 @@ public final class UpdateVisite extends javax.swing.JFrame {
 
             // Check if appointment exists (excluding current appointment)
             if (visiterDAO.existsAppointment_2(medecinId, patientId, selectedDate, currentVisiterId)) {
-                JOptionPane.showMessageDialog(this,
-                        "An appointment already exists for this doctor and patient on the selected date",
-                        "Duplicate Appointment",
-                        JOptionPane.ERROR_MESSAGE);
+//                JOptionPane.showMessageDialog(this,
+//                        "An appointment already exists for this doctor and patient on the selected date",
+//                        "Duplicate Appointment",
+//                        JOptionPane.ERROR_MESSAGE);
+                messageError2();
                 return;
             }
 

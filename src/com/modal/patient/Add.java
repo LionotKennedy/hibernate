@@ -4,6 +4,7 @@ import com.centremedical.dao.PatientDAO;
 import com.centremedical.model.Patient;
 import com.centremedical.util.HibernateUtil;
 import components.message.addsuccess;
+import java.awt.Color;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -215,13 +216,15 @@ public class Add extends javax.swing.JFrame {
         if (nom.isEmpty()) {
             nom_Pat.setHelperText("Veuillez remplir le champ nom.");
             nom_Pat.grabFocus();
-//             email.setBackground(Color.PINK);
+            nom_Pat.setLineColor(Color.red);
         } else if (prenom.isEmpty()) {
             prenom_Pat.setHelperText("Veuillez remplir le champ prénom.");
             prenom_Pat.grabFocus();
+            prenom_Pat.setLineColor(Color.red);
         } else if (grade.isEmpty()) {
             adress_Pat.setHelperText("Veuillez remplir le champ adresse.");
             adress_Pat.grabFocus();
+            adress_Pat.setLineColor(Color.red);
         } else {
             Patient pat = new Patient();
             pat.setNom(nom_Pat.getText());

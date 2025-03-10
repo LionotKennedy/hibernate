@@ -3,6 +3,7 @@ package pages;
 import com.centremedical.dao.UserDAO;
 import com.centremedical.model.User;
 import com.centremedical.util.HibernateUtil;
+import components.message.loginerror;
 import connexionDB.connexion;
 import java.awt.Color;
 import java.awt.HeadlessException;
@@ -13,6 +14,9 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import org.jdesktop.animation.timing.Animator;
+import org.jdesktop.animation.timing.TimingTargetAdapter;
+import org.jdesktop.animation.timing.interpolation.SplineInterpolator;
 
 public final class main extends javax.swing.JFrame {
 
@@ -22,11 +26,12 @@ public final class main extends javax.swing.JFrame {
     static String dataUserLast;
     static String dataUserName;
 
-    static String email;
-    static String password;
-
+//    static String email;
+//    static String password;
     private final UserDAO userDAO;
     public User user = null;
+
+    loginerror LOGINERROR = new loginerror();
 
 //    Graphics grphcs;
     public main() {
@@ -40,6 +45,28 @@ public final class main extends javax.swing.JFrame {
     public void ControlControl() {
         Connexion.setBackground(new Color(175, 81, 175));
 //        button1.setBackground(new Color(36, 0, 70));
+    }
+
+    private void messageError() {
+        LOGINERROR.setVisible(true);
+        Animator animator = new Animator(5000); // Durée de l'animation (500ms)
+        animator.setInterpolator(new SplineInterpolator(1f, 0f, 1f, 1f)); // Courbe d'interpolation
+        animator.addTarget(new TimingTargetAdapter() {
+            @Override
+            public void timingEvent(float fraction) {
+                // Ici, vous pouvez mettre à jour les propriétés de votre fenêtre
+                // en fonction de l'avancement de l'animation, par exemple :
+                LOGINERROR.setOpacity(1 - fraction); // Diminuer l'opacité de la fenêtre
+            }
+
+            @Override
+            public void end() {
+                // Fermer la fenêtre après la fin de l'animation
+                LOGINERROR.dispose();
+            }
+        });
+
+        animator.start();
     }
 
     @SuppressWarnings("unchecked")
@@ -146,60 +173,61 @@ public final class main extends javax.swing.JFrame {
 
     private void ConnexionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ConnexionActionPerformed
 
-        page pagex = new page();
-        pagex.setVisible(true);
-        this.setVisible(false);
-
+//        page pagex = new page();
+//        pagex.setVisible(true);
+//        this.setVisible(false);
         // Get input values
-//        String email = emailVar.getText().trim();
-//        String password = new String(passwordVar.getPassword());
-//
-//        email = emailVar.getText().trim();
-//        password = new String(passwordVar.getPassword());
-//
-//        // Basic validation
-//        if (email.isEmpty()) {
-//            emailVar.setHelperText("Veuillez remplir le champ email.");
-//            emailVar.grabFocus();
-////             email.setBackground(Color.PINK);
-//        } else if (password.isEmpty()) {
-//            passwordVar.setHelperText("Veuillez remplir le champ mot de passe.");
-//            passwordVar.grabFocus();
-//        } else {
-//
-//            try {
-//                // Attempt authentication
-////                User user = userDAO.authenticate(email, password);
-//                user = userDAO.authenticate(email, password);
-//
-//                if (user != null) {
-//                    RecuperationData();
-//                    // Login successful
+        String email = emailVar.getText().trim();
+        String password = new String(passwordVar.getPassword());
+
+        email = emailVar.getText().trim();
+        password = new String(passwordVar.getPassword());
+
+        // Basic validation
+        if (email.isEmpty()) {
+            emailVar.setHelperText("Veuillez remplir le champ email.");
+            emailVar.grabFocus();
+            emailVar.setLineColor(Color.red);
+        } else if (password.isEmpty()) {
+            passwordVar.setHelperText("Veuillez remplir le champ mot de passe.");
+            passwordVar.grabFocus();
+            passwordVar.setLineColor(Color.red);
+        } else {
+
+            try {
+                // Attempt authentication
+//                User user = userDAO.authenticate(email, password);
+                user = userDAO.authenticate(email, password);
+
+                if (user != null) {
+                    RecuperationData();
+                    // Login successful
 //                    JOptionPane.showMessageDialog(this,
 //                            "Login successful!\nWelcome " + user.getPrenom() + " " + user.getNom(),
 //                            "Success",
 //                            JOptionPane.INFORMATION_MESSAGE);
-//                    page pagex = new page();
-//                    pagex.setVisible(true);
-//                    this.setVisible(false);
-//
-//                } else {
-//                    // Login failed
+                    page pagex = new page();
+                    pagex.setVisible(true);
+                    this.setVisible(false);
+
+                } else {
+                    // Login failed
 //                    JOptionPane.showMessageDialog(this,
 //                            "Invalid email or password",
 //                            "Login Failed",
 //                            JOptionPane.ERROR_MESSAGE);
-//
-//                    // Clear password field
-//                    passwordVar.setText("");
-//                }
-//            } catch (HeadlessException e) {
-//                JOptionPane.showMessageDialog(this,
-//                        "Error during login: " + e.getMessage(),
-//                        "System Error",
-//                        JOptionPane.ERROR_MESSAGE);
-//            }
-//        }
+                    messageError();
+
+                    // Clear password field
+                    passwordVar.setText("");
+                }
+            } catch (HeadlessException e) {
+                JOptionPane.showMessageDialog(this,
+                        "Error during login: " + e.getMessage(),
+                        "System Error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }//GEN-LAST:event_ConnexionActionPerformed
 
     public void RecuperationData() {
@@ -211,10 +239,10 @@ public final class main extends javax.swing.JFrame {
 //        user = userDAO.authenticate(email, password);
 //
         if (user != null) {
-//            main.dataUserName = user.getNom();
-//            main.dataUserLast = user.getPrenom();
-            main.dataUserName = "Coucou";
-            main.dataUserLast = "Caca";
+            main.dataUserName = user.getNom();
+            main.dataUserLast = user.getPrenom();
+//            main.dataUserName = "Coucou";
+//            main.dataUserLast = "Caca";
         }
     }
 

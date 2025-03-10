@@ -7,28 +7,29 @@ import java.awt.RenderingHints;
 import java.awt.geom.Area;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
-//import pages.main;
+import pages.main;
 
 public final class Header extends javax.swing.JPanel {
 
-//    static String recuperation;
-//    static String recuperation_2;
+    static String recuperation;
+    static String recuperation_2;
     public Header() {
         initComponents();
         setOpaque(false);
         setBackground(new Color(51, 51, 51));
-//        RecuperationData();
-        teste();
+        RecuperationData();
+//        teste();
     }
 
-//    public void RecuperationData() {
-//        main information = new main();
-//        information.RecuperationData();
-//        recuperation = information.GetTableResult();
-//        recuperation_2 = information.GetTableResult_2();
-//        System.out.println(recuperation);
-//        System.out.println(recuperation_2);
-//    }
+    public void RecuperationData() {
+        main information = new main();
+        information.RecuperationData();
+        recuperation = information.GetTableResult();
+        recuperation_2 = information.GetTableResult_2();
+        System.out.println(recuperation);
+        System.out.println(recuperation_2);
+        lbName.setText(recuperation +" "+ recuperation_2);
+    }
     public void teste() {
         String td = "k";
         String td2 = "k2";
